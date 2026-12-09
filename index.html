@@ -50,17 +50,20 @@ h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
 .sec{padding:28px 0 8px}
 .sec h2{font-size:22px;margin-bottom:14px}
 .tix{display:grid;gap:14px;list-style:none;margin:0;padding:0}
-.tk{display:grid;grid-template-columns:minmax(0,1fr) auto;background:var(--panel);border:2px solid var(--line);border-radius:14px;overflow:hidden}
-.tk .l{padding:14px 16px}
-.tk .n{font:700 20px/1.2 "Space Grotesk",sans-serif}
-.tk .d{color:var(--mute);font-size:14px;margin-top:2px}
-.tk .code{font:600 17px/1 ui-monospace,Menlo,monospace;letter-spacing:.04em;margin-top:10px;overflow-wrap:anywhere}
-.tk .r{display:flex;flex-direction:column;justify-content:center;gap:8px;padding:12px 14px;border-left:2px dashed var(--line);min-width:118px}
-.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 14px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
+.tk{background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden}
+.tk .img{display:block;width:100%;height:auto;aspect-ratio:936/592;object-fit:cover;border-bottom:2px solid var(--line);background:#eee}
+.tk .b{padding:16px}
+.tk .n{font:700 21px/1.2 "Space Grotesk",sans-serif}
+.tk .d{color:var(--mute);font-size:15px;margin-top:4px}
+.cr{display:flex;align-items:center;gap:10px;margin-top:12px;padding:10px 10px 10px 14px;border:1.5px dashed var(--line);border-radius:12px}
+.cr .t{flex:1;min-width:0}
+.cr .lb{font-size:13px;color:var(--mute)}
+.cr .code{font:600 18px/1.2 ui-monospace,Menlo,monospace;letter-spacing:.05em;overflow-wrap:anywhere}
+.btn{display:flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:10px;border:2px solid var(--line);background:transparent;color:var(--ink);font:600 15px Inter,sans-serif;text-decoration:none;cursor:pointer;white-space:nowrap}
 .btn.p{background:var(--mint);color:#0b0b0b;border-color:#0b0b0b}
+.btn.w{width:100%;margin-top:14px}
 .btn:focus-visible{outline:3px solid #2bb673;outline-offset:2px}
 .btn.ok{background:var(--ink);color:var(--bg)}
-@media(max-width:400px){.tk{grid-template-columns:1fr}.tk .r{border-left:0;border-top:2px dashed var(--line);flex-direction:row}.tk .r .btn{flex:1}}
 </style>
 <main class="wrap">
   <section class="sec">
@@ -87,11 +90,13 @@ h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
 {
   // Edit this list when codes change. Empty "link" = code only; empty "code" = link only.
   const offers = [
-    {name:"KAST", desc:"Crypto card", code:"", link:"https://go.kast.xyz/VqVO/9TVJOJWI"},
-    {name:"RedotPay", desc:"Crypto card · code KL4IDIS also works", code:"KLAIDIS", link:""},
-    {name:"Fasset", desc:"Crypto app", code:"MAAS89", link:""},
-    {name:"TRIA", desc:"Neobank", code:"UM2B6UUFQC", link:""},
-    {name:"River", desc:"Web3 app", code:"", link:"https://app.river.inc/fun?ref=KlaionX"}
+    {name:"KAST", desc:"Crypto card", codes:[], link:"https://go.kast.xyz/VqVO/9TVJOJWI"},
+    {name:"RedotPay", desc:"Crypto Visa card. Use my codes for a discount on your card.", img:"cards/redotpay.jpg",
+     codes:[{label:"Virtual card discount", code:"KLAIDIS"},{label:"Physical card discount", code:"KL4IDIS"}],
+     link:"https://url.hk/i/en/x4617"},
+    {name:"Fasset", desc:"Crypto app", codes:[{label:"Referral code", code:"MAAS89"}], link:""},
+    {name:"TRIA", desc:"Neobank", codes:[{label:"Referral code", code:"UM2B6UUFQC"}], link:""},
+    {name:"River", desc:"Web3 app", codes:[], link:"https://app.river.inc/fun?ref=KlaionX"}
   ];
   // Add your Binance Square profile and Telegram bot links here once you have them.
   const socials = [
@@ -99,16 +104,16 @@ h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
-  document.getElementById("tix").innerHTML = offers.map((o,i) => `
+  document.getElementById("tix").innerHTML = offers.map(o => `
     <li class="tk">
-      <div class="l">
+      ${o.img ? `<img class="img" src="${esc(o.img)}" alt="${esc(o.name)} card" loading="lazy" width="936" height="592">` : ""}
+      <div class="b">
         <div class="n">${esc(o.name)}</div>
         <div class="d">${esc(o.desc)}</div>
-        ${o.code ? `<div class="code">${esc(o.code)}</div>` : ""}
-      </div>
-      <div class="r">
-        ${o.code ? `<button class="btn ${o.link ? "" : "p"}" data-i="${i}">Copy code</button>` : ""}
-        ${o.link ? `<a class="btn p" href="${esc(o.link)}" target="_blank" rel="noopener">Sign up</a>` : ""}
+        ${o.codes.map(c => `
+        <div class="cr"><div class="t"><div class="lb">${esc(c.label)}</div><div class="code">${esc(c.code)}</div></div>
+          <button class="btn" data-code="${esc(c.code)}">Copy</button></div>`).join("")}
+        ${o.link ? `<a class="btn p w" href="${esc(o.link)}" target="_blank" rel="noopener">Sign up for ${esc(o.name)}</a>` : ""}
       </div>
     </li>`).join("");
 
@@ -116,13 +121,13 @@ h1,h2{font-family:"Space Grotesk",system-ui,sans-serif;margin:0}
     `<a href="${esc(s.url)}" target="_blank" rel="noopener">${esc(s.name)} <span>${esc(s.handle)}</span></a>`).join("");
 
   document.getElementById("tix").addEventListener("click", async ev => {
-    const b = ev.target.closest("button[data-i]");
+    const b = ev.target.closest("button[data-code]");
     if (!b) return;
-    const code = offers[+b.dataset.i].code;
+    const code = b.dataset.code;
     try { await navigator.clipboard.writeText(code); b.textContent = "Copied"; }
     catch (err) { b.textContent = code; }
     b.classList.add("ok");
-    setTimeout(() => { b.textContent = "Copy code"; b.classList.remove("ok"); }, 1800);
+    setTimeout(() => { b.textContent = "Copy"; b.classList.remove("ok"); }, 1800);
   });
 }
 </script>
