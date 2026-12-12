@@ -32,8 +32,6 @@
     </div>
   </section>
 
-  <div class="alert"><b>Check your country:</b> Jupiter offers the card in about 50 countries, including Argentina, Brazil, Mexico, Japan, Singapore, the UAE and South Africa. If your country isn't on its list, Jupiter reviews you case by case during verification, usually with proof of address. Bangladesh and Nigeria are paused.</div>
-
   <section class="sec">
     <h2>At a glance</h2>
     <table>
@@ -69,14 +67,16 @@
 
   <section class="sec">
     <h2>How to top up</h2>
-    <table>
+    <table class="stack">
+      <thead><tr><th>Method</th><th>Type</th><th>Fee</th><th>Details</th></tr></thead>
       <tbody>
-        <tr><th>USDC or USDT on Solana</th><td>No processing fee. Minimum $3.</td></tr>
-        <tr><th>Other networks</th><td>Arbitrum, Base, Ethereum and more: at least $0.30 + 0.02% for stablecoins (0.1% for other tokens, plus swap cost) + network gas. Minimum $10 on Ethereum.</td></tr>
-        <tr><th>Other tokens</th><td>Convert to USDC with "Send to Spend" in Jupiter Mobile.</td></tr>
-        <tr><th>Maximum</th><td>200,000 USDC per transfer</td></tr>
+        <tr><th>USDC or USDT on Solana</th><td data-l="Type">Crypto</td><td data-l="Fee">Free (min $3)</td><td data-l="Details">Sent to your Spend deposit address</td></tr>
+        <tr><th>Stablecoins on other networks</th><td data-l="Type">Crypto</td><td data-l="Fee">From $0.30 + 0.02% + gas</td><td data-l="Details">Ethereum, Base, Arbitrum, Sui, BNB Chain; min $10 on Ethereum</td></tr>
+        <tr><th>Any token in Jupiter Mobile (Send to Spend)</th><td data-l="Type">Crypto</td><td data-l="Fee">Swap fee (from 0.1%)</td><td data-l="Details">Swapped to USDC automatically</td></tr>
+        <tr><th>Buy USDC with a card, Apple Pay or bank</th><td data-l="Type">Fiat</td><td data-l="Fee">No Jupiter fee; payment provider&#x27;s fee applies</td><td data-l="Details">Through MoonPay / Onramper</td></tr>
       </tbody>
     </table>
+    <p class="src">Maximum 200,000 USDC per transfer.</p>
   </section>
 
   <section class="sec">
