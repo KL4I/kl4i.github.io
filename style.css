@@ -62,7 +62,7 @@ a{color:inherit}
 .alert{background:var(--warn);border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
 .alert b{font-family:"Space Grotesk",sans-serif}
 table{width:100%;border-collapse:collapse;font-size:15px}
-th,td{text-align:start;padding:11px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
+th,td{text-align:left;padding:11px 10px;border-bottom:1px solid var(--soft);vertical-align:top}
 thead th{border-bottom:2px solid var(--line);font-family:"Space Grotesk",sans-serif}
 tbody th{font-weight:600;width:38%}
 td small,.src{color:var(--mute);font-size:13px}
@@ -73,14 +73,3 @@ details{border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin
 summary{cursor:pointer;font-weight:600;min-height:28px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--soft)}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;width:auto}.stack td::before,.stack th[data-l]::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-weight:400}}
 @media(max-width:600px){.stack tbody th{padding-inline-start:0;padding-top:4px;font-family:"Space Grotesk",sans-serif;font-size:16px}.stack td:empty{display:none}}
-
-/* language switch + Arabic */
-.lang{display:inline-flex;align-items:center;min-height:44px;padding:0 4px;font-weight:600;color:#0b0b0b;text-decoration:underline;text-underline-offset:3px}
-.topbar{display:flex;justify-content:space-between;align-items:center;gap:12px}
-.mast .lang.abs{position:absolute;inset-inline-end:max(5vw,18px);top:10px}
-.mast{position:relative}
-[dir=rtl] body{font-family:"IBM Plex Sans Arabic",Inter,system-ui,sans-serif}
-[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3,[dir=rtl] .tk .n,[dir=rtl] .hero h1{font-family:"Cairo","IBM Plex Sans Arabic",sans-serif;letter-spacing:0}
-[dir=rtl] .list{padding-left:0;padding-right:20px}
-[dir=rtl] .code{direction:ltr;text-align:right}
-[dir=rtl] .btn{font-family:"IBM Plex Sans Arabic",Inter,sans-serif}
