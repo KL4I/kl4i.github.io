@@ -26,7 +26,7 @@ a{color:inherit}
 .sec>h2{font-size:24px;margin-bottom:14px}
 
 /* card grid */
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;list-style:none;margin:0;padding:0}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;list-style:none;margin:0;padding:0}
 .tk{display:flex;flex-direction:column;background:var(--panel);border:2px solid var(--line);border-radius:16px;overflow:hidden}
 .face{display:block;width:100%;height:auto;aspect-ratio:936/592;object-fit:cover;border-bottom:2px solid var(--line);background:#eee}
 .face.ph{display:flex;align-items:flex-end;padding:16px;background:linear-gradient(135deg,#1d1d1d,#0b0b0b);color:#fff;font:700 28px "Space Grotesk",sans-serif}
@@ -73,3 +73,18 @@ details{border:2px solid var(--line);border-radius:12px;padding:12px 16px;margin
 summary{cursor:pointer;font-weight:600;min-height:28px}
 @media(max-width:600px){table{font-size:14px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--soft)}.stack td,.stack th{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;width:auto}.stack td::before,.stack th[data-l]::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;color:var(--mute);font-weight:400}}
 @media(max-width:600px){.stack tbody th{padding-inline-start:0;padding-top:4px;font-family:"Space Grotesk",sans-serif;font-size:16px}.stack td:empty{display:none}}
+
+/* two cards per row on phones */
+@media(max-width:600px){
+.grid{gap:10px}
+.tk{border-radius:12px}
+.tk .b{padding:10px}
+.tk .n{font-size:15px}
+.tk .d{font-size:12.5px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.tk .cr{flex-direction:column;align-items:stretch;gap:6px;margin-top:8px;padding:8px}
+.tk .cr .lb{font-size:11px;line-height:1.3}
+.tk .cr .code{font-size:13px}
+.tk .cr .btn,.tk .acts .btn{min-height:40px;font-size:13px;padding:0 8px}
+.tk .acts{flex-direction:column;gap:6px;padding-top:10px}
+.face.ph{font-size:18px;padding:10px}
+}
