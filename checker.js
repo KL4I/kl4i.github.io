@@ -36,7 +36,7 @@
     if (r.type === "block") {
       if (has(r, "check", cc)) return "check";
       if (has(r, "virtual", cc)) return "virtual";
-      return "open";
+      return r.unsure ? "check" : "open";
     }
     return "check";
   }
