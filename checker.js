@@ -6,7 +6,7 @@
     pick: "اختر دولة إقامتك", all: "كل الدول",
     yes: "متاحة", virtual: "البطاقة الافتراضية فقط", open: "غير محظورة في هذه الدولة",
     check: "تحقّق من التطبيق", eu: "بطاقة Bybit EU منفصلة (رابطي لا ينطبق)",
-    count: (n, c) => `البطاقات المعروضة لـ ${c}: ${n}.`,
+    count: (n, c) => `البطاقات المتاحة أو التي تستحق التحقق في ${c}: ${n}. كل البطاقات تبقى ظاهرة أدناه مع حالتها.`,
     hidden: (n) => `البطاقات المخفية لأنها غير متاحة: ${n}.`, showAll: "إظهار الكل",
     foot: "حسب قوائم الدول الرسمية في صفحة كل بطاقة. الإتاحة قد تتغير، والتطبيق هو المرجع النهائي.",
     signup: "سجّل", info: "التفاصيل", no: "غير متاحة"
@@ -14,7 +14,7 @@
     pick: "Pick the country you live in", all: "All countries",
     yes: "Available", virtual: "Virtual card only", open: "Not blocked in this country",
     check: "Check in the app", eu: "Separate Bybit EU card (my link doesn't apply)",
-    count: (n, c) => `${n} cards shown for ${c}.`,
+    count: (n, c) => `${n} cards to consider in ${c}. All cards stay listed below with their status.`,
     hidden: (n) => `${n} cards not available there are hidden.`, showAll: "Show all",
     foot: "Based on the official country lists on each card's page. Availability can change; the app has the final say.",
     signup: "Sign up", info: "Details", no: "Not available"
@@ -70,8 +70,7 @@
       if (!cc) { tile.hidden = false; if (st) { st.textContent = ""; st.className = "st"; } return; }
       const s = status(tile.dataset.id, cc);
       const off = s === "no";
-      tile.hidden = off && !showAll;
-      tile.classList.toggle("off", off);
+      tile.hidden = false;
       if (st) { st.textContent = off ? T.no : T[s]; st.className = "st s-" + s; }
       if (!off) {
         const name = tile.querySelector(".n"), more = tile.querySelector('.acts a:not(.p)'), su = tile.querySelector(".acts a.p");
@@ -83,10 +82,7 @@
     if (window.kGlobeFocus) window.kGlobeFocus(cc);
     list.innerHTML = cc ? rows.join("") : "";
     if (!cc) { out.innerHTML = ""; return; }
-    out.innerHTML = `${T.count(shown, C[cc][li])} ` + (hid && !showAll
-      ? `${T.hidden(hid)} <button type="button" class="linkbtn" id="ck-all">${T.showAll}</button>` : "");
-    const b = document.getElementById("ck-all");
-    if (b) b.onclick = () => { showAll = true; apply(); };
+    out.innerHTML = T.count(shown, C[cc][li]);
   }
   sel.addEventListener("change", () => {
     showAll = false;
