@@ -80,8 +80,24 @@
 
 <main class="wrap">
   <section class="sec">
+    <h2>Is it available in your country?</h2>
+    <div class="ck" id="checker"></div>
+    <div class="morebar"><a class="btn p" href="compare/">Compare all cards in one table</a></div>
+  </section>
+
+  <section class="sec">
+    <h2>New here? Start with these</h2>
+    <ul class="start">
+      <li><img src="cards/redotpay.jpg" alt="" width="84" height="53" loading="lazy"><div class="t"><div class="n">RedotPay</div><div class="w">Physical card and ATM cash, 100+ countries.</div></div><a class="btn" href="redotpay/">Details</a></li>
+      <li><img src="cards/kolo.jpg" alt="" width="84" height="53" loading="lazy"><div class="t"><div class="n">Kolo</div><div class="w">Free virtual card for Apple Pay and Google Pay.</div></div><a class="btn" href="kolo/">Details</a></li>
+      <li><img src="cards/cashi.jpg" alt="" width="84" height="53" loading="lazy"><div class="t"><div class="n">Cashi</div><div class="w">Free card, your $5 activation comes back as credit.</div></div><a class="btn" href="cashi/">Details</a></li>
+    </ul>
+  </section>
+
+  <section class="sec">
     <h2>Crypto cards &amp; neobanks</h2>
     <ul class="grid" id="grid"></ul>
+    <p class="src">"Checked" is the last date I reviewed that card's fees, limits and countries against official sources.</p>
   </section>
 
   <section class="sec">
@@ -97,36 +113,36 @@
 {
   // Edit this list when codes change. "page" = detail page folder (leave "" if none yet).
   const offers = [
-    {name:"RedotPay", desc:"Crypto Visa card. Use my codes for a discount on your card.", img:"cards/redotpay.jpg", page:"redotpay/",
+    {id:"redotpay", best:"Physical card + ATM", checked:"2026-12-09", name:"RedotPay", desc:"Crypto Visa card. Use my codes for a discount on your card.", img:"cards/redotpay.jpg", page:"redotpay/",
      codes:[{label:"Virtual card discount", code:"KLAIDIS"},{label:"Physical card discount", code:"KL4IDIS"}],
      link:"https://url.hk/i/en/x4617"},
-    {name:"Plasma One", desc:"Stablecoin Visa card and dollar account. Cashback in XPL.", img:"cards/plasma.jpg", page:"plasma/",
+    {id:"plasma", best:"Self-custody", checked:"2026-12-09", name:"Plasma One", desc:"Stablecoin Visa card and dollar account. Cashback in XPL.", img:"cards/plasma.jpg", page:"plasma/",
      codes:[{label:"Access code", code:"KLAIP1"}], link:"https://plasma.org/download/KLAIP1"},
-    {name:"Wirex One", desc:"Visa debit card with no subscription fee and cashback in US dollars.", img:"cards/wirex.jpg", page:"wirex/",
+    {id:"wirex", best:"Bank top-ups", checked:"2026-12-09", name:"Wirex One", desc:"Visa debit card with no subscription fee and cashback in US dollars.", img:"cards/wirex.jpg", page:"wirex/",
      codes:[], link:"https://wirex.onelink.me/gi8H/referral?deep_link_sub1=referral_code:0xCCc0D9C0C46E056353892a70CcDAFE57d6D3B1E3"},
-    {name:"OKX Money", desc:"OKX's money app and card: zero FX fees, up to 10% cashback.", img:"cards/okxmoney.jpg", page:"okxmoney/",
+    {id:"okxmoney", best:"Zero FX fee", checked:"2026-12-12", name:"OKX Money", desc:"OKX's money app and card: zero FX fees, up to 10% cashback.", img:"cards/okxmoney.jpg", page:"okxmoney/",
      codes:[{label:"Referral code", code:"SLPMNSNQ"}], link:"https://money.okx.com/join/SLPMNSNQ"},
-    {name:"KAST", desc:"Stablecoin Visa card with up to 3% cashback in dollars.", img:"cards/kast.jpg", page:"kast/",
+    {id:"kast", best:"No spending cap", checked:"2026-12-09", name:"KAST", desc:"Stablecoin Visa card with up to 3% cashback in dollars.", img:"cards/kast.jpg", page:"kast/",
      codes:[{label:"Sign-up code", code:"KLAI"}], link:"https://app.kast.xyz/referral/KLAI"},
-    {name:"Bitget Wallet Card", desc:"Crypto card with up to 3% back in BTC, gold, stocks or USDC.", img:"cards/bitget.jpg", page:"bitget/",
+    {id:"bitget", best:"2–3% assetback", checked:"2026-12-09", name:"Bitget Wallet Card", desc:"Crypto card with up to 3% back in BTC, gold, stocks or USDC.", img:"cards/bitget.jpg", page:"bitget/",
      codes:[{label:"Invite code", code:"5USDCLAIM"}], link:"https://web3.bitget.com/share/1nWVEC?inviteCode=5USDCLAIM"},
-    {name:"Jupiter Card", desc:"Solana Visa card in Jupiter Mobile with 2% cashback.", img:"cards/jupiter.jpg", page:"jupiter/",
+    {id:"jupiter", best:"2% cashback", checked:"2026-12-09", name:"Jupiter Card", desc:"Solana Visa card in Jupiter Mobile with 2% cashback.", img:"cards/jupiter.jpg", page:"jupiter/",
      codes:[], link:"https://jupiter.go.link/i04iZ"},
-    {name:"Bybit Card", desc:"Spend straight from your Bybit account in USDT, USDC and more.", img:"cards/bybit.jpg", page:"bybit/",
+    {id:"bybit", best:"Spend from Bybit", checked:"2026-12-09", name:"Bybit Card", desc:"Spend straight from your Bybit account in USDT, USDC and more.", img:"cards/bybit.jpg", page:"bybit/",
      codes:[{label:"Referral code", code:"KLAIX"}], link:"https://partner.bybit.com/b/visacard"},
-    {name:"Bybit Mastercard", desc:"The Mastercard Bybit Card, for Australia, Brazil, Mexico, Argentina, Georgia and Kazakhstan.", img:"cards/bybit-mastercard.jpg", page:"bybit-mastercard/",
+    {id:"bybitmc", best:"Latin America & Australia", checked:"2026-12-14", name:"Bybit Mastercard", desc:"The Mastercard Bybit Card, for Australia, Brazil, Mexico, Argentina, Georgia and Kazakhstan.", img:"cards/bybit-mastercard.jpg", page:"bybit-mastercard/",
      codes:[{label:"Referral code", code:"KLAIX"}], link:"https://partner.bybit.com/b/bybitcard777"},
-    {name:"Kolo", desc:"Virtual Visa card paid with your crypto, cashback in Bitcoin.", img:"cards/kolo.jpg", page:"kolo/",
+    {id:"kolo", best:"Bitcoin cashback", checked:"2026-12-11", name:"Kolo", desc:"Virtual Visa card paid with your crypto, cashback in Bitcoin.", img:"cards/kolo.jpg", page:"kolo/",
      codes:[], link:"https://get.kolo.xyz/p673419"},
-    {name:"Peanut", desc:"Free virtual Visa card on a self-custody USDC wallet.", img:"cards/peanut.jpg", page:"peanut/",
+    {id:"peanut", best:"Self-custody wallet", checked:"2026-12-12", name:"Peanut", desc:"Free virtual Visa card on a self-custody USDC wallet.", img:"cards/peanut.jpg", page:"peanut/",
      codes:[{label:"Invite code", code:"klai"}], link:"https://peanut.me/invite?code=klai&utm_source=app&utm_medium=referral&utm_campaign=referral&utm_content=invite_modal"},
-    {name:"Zypto", desc:"Reloadable Visa card loaded from your crypto wallet, KuCoin Pay or MoneyGram cash.", img:"cards/zypto.jpg", page:"zypto/",
+    {id:"zypto", best:"Cash top-up (MoneyGram)", checked:"2026-12-12", name:"Zypto", desc:"Reloadable Visa card loaded from your crypto wallet, KuCoin Pay or MoneyGram cash.", img:"cards/zypto.jpg", page:"zypto/",
      codes:[], link:"https://ref.zypto.com/Lo1K2Mn5gVb"},
-    {name:"Cashi", desc:"Free virtual Visa card for USDT and USDC, 3-2-1 cashback and no fee on USD payments.", img:"cards/cashi.jpg", page:"cashi/",
+    {id:"cashi", best:"Local-money top-ups", checked:"2026-12-18", name:"Cashi", desc:"Free virtual Visa card for USDT and USDC, 3-2-1 cashback and no fee on USD payments.", img:"cards/cashi.jpg", page:"cashi/",
      codes:[], link:"https://refer.cashi.com/ahmed6412"},
-    {name:"OKX Card", desc:"Virtual card on your OKX Pay balance, no card or FX fees from OKX.", img:"cards/okx.jpg", page:"okx/",
+    {id:"okx", best:"No card fees", checked:"2026-12-09", name:"OKX Card", desc:"Virtual card on your OKX Pay balance, no card or FX fees from OKX.", img:"cards/okx.jpg", page:"okx/",
      codes:[{label:"Referral code", code:"XKLAI"}], link:"https://okx.com/join/XKLAI"},
-    {name:"Dukascopy Bank", desc:"Swiss bank account in 24 currencies with prepaid Visa and Mastercard cards.", img:"cards/dukascopy.jpg", page:"dukascopy/",
+    {id:"dukascopy", best:"Swiss IBAN", checked:"2026-12-12", name:"Dukascopy Bank", desc:"Swiss bank account in 24 currencies with prepaid Visa and Mastercard cards.", img:"cards/dukascopy.jpg", page:"dukascopy/",
      codes:[{label:"Invitation code", code:"VWV-WXV"}], link:"https://www.dukascopy.bank/swiss/open-mca-account/?ref=VWV-WXV&lang=fr"}
   ];
   // Add your Binance Square profile and Telegram bot links here once you have them.
@@ -135,13 +151,17 @@
   ];
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 
+  const fmt = d => new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}).format(new Date(d + "T00:00:00Z"));
+
   document.getElementById("grid").innerHTML = offers.map(o => `
-    <li class="tk">
+    <li class="tk" data-id="${esc(o.id)}">
       ${o.img ? `<img class="face" src="${esc(o.img)}" alt="${esc(o.name)} card" loading="lazy" width="936" height="592">`
               : `<div class="face ph">${esc(o.name)}</div>`}
       <div class="b">
+        ${o.best ? `<span class="best">${esc(o.best)}</span>` : ""}
         <div class="n">${esc(o.name)}</div>
         <div class="d">${esc(o.desc)}</div>
+        <div class="st"></div>
         ${o.codes.map(c => `
         <div class="cr"><div class="t"><div class="lb">${esc(c.label)}</div><div class="code">${esc(c.code)}</div></div>
           <button class="btn" data-code="${esc(c.code)}">Copy</button></div>`).join("")}
@@ -149,6 +169,7 @@
           ${o.page ? `<a class="btn" href="${esc(o.page)}">More info</a>` : ""}
           ${o.link ? `<a class="btn p" href="${esc(o.link)}" target="_blank" rel="noopener">Sign up</a>` : ""}
         </div>
+        ${o.checked ? `<div class="chk">Checked ${fmt(o.checked)}</div>` : ""}
       </div>
     </li>`).join("");
 
@@ -156,5 +177,7 @@
     `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="me">${s.avatar ? `<img src="${esc(s.avatar)}" alt="KLAI" width="32" height="32">` : ""}${esc(s.name)}</span> <span>${esc(s.handle)}</span></a>`).join("");
 }
 </script>
+<script src="checker-data.js"></script>
+<script src="checker.js"></script>
 </body>
 </html>
