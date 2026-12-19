@@ -297,3 +297,15 @@ table.cmp{box-shadow:none;border:0;border-radius:0;overflow:visible}
 .flabel{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 @media(max-width:600px){.brg{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.bt{border-radius:20px;padding:12px 12px 14px}.fan{height:78px;margin-bottom:10px}.fan img{border-radius:7px}.fan img:nth-child(1){top:14px}.bt h3{font-size:16px}.bt p{font-size:13px}}
 :root{--accent-ink:light-dark(#2f7d1e,#7fe0a8)}
+/* browse by need v2: bigger fanned cards */
+#need>h2{font-size:clamp(30px,8vw,46px);letter-spacing:-.02em;margin-bottom:8px}
+.need-lead{color:var(--ink);opacity:.8;font-size:17px;margin:0 0 18px;max-width:52ch}
+.bt{padding:20px 20px 22px}
+.fan{height:150px;margin:0 0 18px}
+.fan img{width:70%;border-radius:12px;box-shadow:0 8px 20px rgba(16,24,40,.28)}
+.fan img:nth-child(1){inset-inline-start:0;top:26px;transform:rotate(-5deg)}
+.fan img:nth-child(2){inset-inline-start:15%;top:16px;transform:rotate(-1deg)}
+.fan img:nth-child(3){inset-inline-start:30%;top:4px;transform:rotate(6deg)}
+.bt h3{font-size:22px;margin-bottom:8px}
+.bt p{font-size:16px}
+@media(max-width:600px){.need-lead{font-size:15px}.bt{padding:12px 12px 14px}.fan{height:92px;margin-bottom:12px}.fan img{border-radius:7px}.fan img:nth-child(1){top:16px}.fan img:nth-child(2){top:9px}.fan img:nth-child(3){top:2px}.bt h3{font-size:17px}.bt p{font-size:13.5px}}
