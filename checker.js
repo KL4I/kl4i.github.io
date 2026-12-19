@@ -73,7 +73,7 @@
       tile.hidden = false;
       if (st) { st.textContent = off ? T.no : T[s]; st.className = "st s-" + s; }
       if (!off) {
-        const name = tile.querySelector(".n"), more = tile.querySelector('.acts a:not(.p)'), su = tile.querySelector(".acts a.p");
+        const name = tile.querySelector(".n"), more = tile.querySelector("a.tl"), su = tile.dataset.link ? { href: tile.dataset.link } : null;
         rows.push(`<li><span class="nm" dir="ltr">${esc(name ? name.textContent : "")}</span><span class="st s-${s}">${esc(T[s])}</span>` +
           `<span class="lk">${more ? `<a href="${esc(more.getAttribute("href"))}">${T.info}</a>` : ""}${su ? `<a href="${esc(su.href)}" target="_blank" rel="noopener">${T.signup}</a>` : ""}</span></li>`);
       }

@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=9">
+<link rel="stylesheet" href="style.css?v=10">
 </head>
 <body>
 
@@ -102,6 +102,11 @@
     </ul>
   </section>
 
+  <section class="sec" id="need">
+    <h2>Browse by what you need</h2>
+    <div class="brg" id="browse"></div>
+  </section>
+
   <section class="sec" id="cards">
     <h2>Crypto cards &amp; neobanks</h2>
     <div class="filt" id="filt">
@@ -181,25 +186,27 @@
 
   const fmt = d => new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}).format(new Date(d + "T00:00:00Z"));
 
-  document.getElementById("grid").innerHTML = offers.map(o => `
-    <li class="tk" data-id="${esc(o.id)}">
-      ${o.img ? `<img class="face" src="${esc(o.img)}" alt="${esc(o.name)} card" loading="lazy" width="936" height="592">`
-              : `<div class="face ph">${esc(o.name)}</div>`}
-      <div class="b">
-        ${o.best ? `<span class="best">${esc(o.best)}</span>` : ""}
-        <div class="n">${esc(o.name)}</div>
-        <div class="d">${esc(o.desc)}</div>
-        <div class="st"></div>
-        ${o.codes.map(c => `
-        <div class="cr"><div class="t"><div class="lb">${esc(c.label)}</div><div class="code">${esc(c.code)}</div></div>
-          <button class="btn" data-code="${esc(c.code)}">Copy</button></div>`).join("")}
-        <div class="acts">
-          ${o.page ? `<a class="btn" href="${esc(o.page)}">More info</a>` : ""}
-          ${o.link ? `<a class="btn p" href="${esc(o.link)}" target="_blank" rel="noopener">Sign up${o.reward ? `<span class="rwb" title="${esc(o.rwt)}"><svg class="gi" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gbx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gsd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#c2410c"/></linearGradient><linearGradient id="grb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9184a"/></linearGradient></defs><path d="M10 28 32 36v24L10 52Z" fill="url(#gbx)"/><path d="M32 36 54 28v24L32 60Z" fill="url(#gsd)"/><path d="M6 22 32 30v8L6 30Z" fill="#ffe680"/><path d="M32 30 58 22v8L32 38Z" fill="#fbbf24"/><path d="M6 22 32 14l26 8-26 8Z" fill="#fff1a8"/><path d="M18 18 44 26v10l-6 2V28L12 20Z" fill="url(#grb)"/><path d="M28 34 34 36v24l-6-2Z" fill="#e11d48"/><path d="M32 18c-6-10-16-10-15-4 1 5 9 6 15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><path d="M32 18c6-10 16-10 15-4-1 5-9 6-15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><circle cx="32" cy="18" r="3.2" fill="#c9184a"/></svg><span>${esc(o.reward)}</span></span>` : ""}</a>` : ""}
+  const GIFT = `<svg class="gi" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gbx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gsd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#c2410c"/></linearGradient><linearGradient id="grb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9184a"/></linearGradient></defs><path d="M10 28 32 36v24L10 52Z" fill="url(#gbx)"/><path d="M32 36 54 28v24L32 60Z" fill="url(#gsd)"/><path d="M6 22 32 30v8L6 30Z" fill="#ffe680"/><path d="M32 30 58 22v8L32 38Z" fill="#fbbf24"/><path d="M6 22 32 14l26 8-26 8Z" fill="#fff1a8"/><path d="M18 18 44 26v10l-6 2V28L12 20Z" fill="url(#grb)"/><path d="M28 34 34 36v24l-6-2Z" fill="#e11d48"/><path d="M32 18c-6-10-16-10-15-4 1 5 9 6 15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><path d="M32 18c6-10 16-10 15-4-1 5-9 6-15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><circle cx="32" cy="18" r="3.2" fill="#c9184a"/></svg>`;
+  const STAT = {"redotpay": ["Visa · 100+ countries", "$10", "virtual card, one-time"], "plasma": ["Visa · 150+ countries", "up to 3%", "cashback in XPL, by plan"], "wirex": ["Visa · 72 countries", "up to 8%", "cashback, by tier"], "okxmoney": ["Mastercard · selected markets", "0%", "FX fee"], "kast": ["Visa · check in app", "1.5–3%", "cashback, by tier"], "bitget": ["Visa or Mastercard · EEA, UK + 22", "2–3%", "assetback"], "jupiter": ["Visa · check in app", "2%", "cashback, up to $100/mo"], "bybit": ["Visa · most countries", "$0", "virtual card"], "bybitmc": ["Mastercard · most countries", "$0", "virtual card"], "kolo": ["Visa · worldwide exc. sanctioned", "1%", "cashback in BTC"], "peanut": ["Visa · worldwide exc. restricted", "$0", "card fees"], "zypto": ["Visa · virtual & physical", "$0", "virtual card"], "cashi": ["Visa · 100+ countries", "3-2-1%", "cashback, by category"], "pionex": ["Visa · most countries", "1%", "cashback + 5% on balance"], "etherfi": ["Visa · 91 countries", "3%", "on first $2,000/mo"], "okx": ["Mastercard or Visa · EU, AU, SG, US, BR", "0%", "OKX card & FX fee"], "dukascopy": ["Swiss bank · most countries", "IBAN", "Swiss multi-currency account"]};
+  document.getElementById("grid").innerHTML = offers.map(o => {
+    const s = STAT[o.id] || [];
+    return `
+    <li class="tk" data-id="${esc(o.id)}" data-link="${esc(o.link || "")}">
+      <a class="tl" href="${esc(o.page)}">
+        <div class="fw">
+          ${o.img ? `<img class="face" src="${esc(o.img)}" alt="${esc(o.name)} card" loading="lazy" width="936" height="592">`
+                  : `<div class="face ph">${esc(o.name)}</div>`}
+          ${o.reward ? `<span class="rwb" title="${esc(o.rwt)}">${GIFT}<span>${esc(o.reward)}</span></span>` : ""}
         </div>
-        ${o.checked ? `<div class="chk">Checked ${fmt(o.checked)}</div>` : ""}
-      </div>
-    </li>`).join("");
+        <div class="b">
+          ${o.best ? `<div class="best">${esc(o.best)}</div>` : ""}
+          <div class="n">${esc(o.name)}</div>
+          ${s[0] ? `<div class="sub">${esc(s[0])}</div>` : ""}
+          <div class="st"></div>
+          ${s[1] ? `<div class="kv"><b dir="${/[\u0600-\u06FF]/.test(s[1]) ? "rtl" : "ltr"}">${esc(s[1])}</b><span>${esc(s[2])}</span></div>` : ""}
+        </div>
+      </a>
+    </li>`; }).join("");
 
   // directory: features, filters, sort, footer list
   const FEAT = {
@@ -243,6 +250,20 @@
   });
   document.querySelectorAll("[data-count]").forEach(e => e.textContent = offers.length);
   document.getElementById("fcards").innerHTML = offers.map(o => `<li><a href="${esc(o.page)}">${esc(o.name)}</a></li>`).join("");
+  // browse by what you need: fanned card pictures, tap to filter
+  const NEED = [["free", "Free card", "No fee to get your card."], ["cashback", "Cashback", "Money back on everyday spending."], ["apple", "Apple Pay", "Pay with your iPhone in shops."], ["atm", "ATM cash", "A physical card for cash machines."], ["self", "Self-custody", "Your crypto stays in your own wallet."], ["reward", "Sign-up reward", "A bonus when you join with my link."]];
+  const used = {};
+  document.getElementById("browse").innerHTML = NEED.map(([k, h, p]) => {
+    const pick = offers.filter(o => ((FEAT[o.id] || "") + (o.reward ? " reward" : "")).split(" ").includes(k));
+    const imgs = pick.filter(o => o.img).sort((a, b) => (used[a.id] || 0) - (used[b.id] || 0)).slice(0, 3).map(o => { used[o.id] = (used[o.id] || 0) + 1; return `<img src="${esc(o.img)}" alt="" loading="lazy">`; }).join("");
+    return `<button type="button" class="bt" data-need="${k}"><div class="fan" aria-hidden="true">${imgs}</div><h3>${esc(h)}</h3><p>${esc(p)}</p><span class="cnt">${pick.length} cards →</span></button>`;
+  }).join("");
+  document.querySelectorAll("#browse [data-need]").forEach(b => b.addEventListener("click", () => {
+    on.clear(); on.add(b.dataset.need);
+    document.querySelectorAll("#filt [data-f]").forEach(c => { const a = on.has(c.dataset.f); c.classList.toggle("on", a); c.setAttribute("aria-pressed", a); });
+    applyFilters();
+    document.getElementById("cards").scrollIntoView({ behavior: "smooth" });
+  }));
   applyFilters();
 
   document.getElementById("soc").innerHTML = socials.map(s =>
