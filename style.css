@@ -156,6 +156,11 @@ table.cmp td.y{font-weight:600}
 @media(max-width:600px){.ck-list li{font-size:14px}.ck-list .lk{width:100%}}
 /* sign-up reward badge */
 .btn.p{position:relative;overflow:visible}
-.rwb{position:absolute;top:-11px;inset-inline-end:-6px;transform:rotate(8deg);display:inline-flex;align-items:center;gap:3px;background:#0b0b0b;color:#fff;border:1.5px solid #fff;border-radius:999px;padding:2px 7px;font:700 11.5px/1.2 Inter,system-ui,sans-serif;box-shadow:0 2px 6px rgba(0,0,0,.25);pointer-events:none;white-space:nowrap}
-[dir=rtl] .rwb{transform:rotate(-8deg)}
-.rwb .gi{width:12px;height:12px;flex:none;color:var(--globe,var(--mint))}
+.rwb{position:absolute;top:-30px;inset-inline-end:-10px;display:flex;flex-direction:column;align-items:center;transform:rotate(12deg);pointer-events:none;filter:drop-shadow(0 3px 4px rgba(0,0,0,.3));animation:rwb-w 2.8s ease-in-out infinite}
+[dir=rtl] .rwb{transform:rotate(-12deg);animation-name:rwb-wr}
+.rwb .gi{width:40px;height:40px;display:block}
+.rwb>span{margin-top:-9px;background:linear-gradient(135deg,#ff4d6d,#c9184a);color:#fff;border:2px solid #fff;border-radius:999px;padding:1px 7px;font:800 12px/1.25 Inter,system-ui,sans-serif;white-space:nowrap}
+@keyframes rwb-w{0%,100%{transform:rotate(12deg)}50%{transform:rotate(4deg) translateY(-2px)}}
+@keyframes rwb-wr{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-4deg) translateY(-2px)}}
+@media(prefers-reduced-motion:reduce){.rwb{animation:none}}
+@media(max-width:600px){.rwb{top:-28px;inset-inline-end:-8px}.rwb .gi{width:36px;height:36px}.rwb>span{font-size:11px;padding:0 6px}}
