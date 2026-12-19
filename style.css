@@ -164,3 +164,41 @@ table.cmp td.y{font-weight:600}
 @keyframes rwb-wr{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-4deg) translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.rwb{animation:none}}
 @media(max-width:600px){.rwb{top:-24px;inset-inline-end:-6px}.rwb .gi{width:52px;height:52px}.rwb>span{font-size:12.5px;padding:0 7px;margin-top:-12px}.tk .rwb{top:-20px;inset-inline-end:-16px}.tk .rwb .gi{width:46px;height:46px}.tk .rwb>span{font-size:10.5px;padding:0 5px;border-width:1.5px}}
+/* top nav, hero buttons, best-for, filters, footer */
+.topnav{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:2px solid var(--line)}
+.nv{display:flex;align-items:center;gap:16px;min-height:54px}
+.brand{font:700 17px/1 "Space Grotesk",sans-serif;color:var(--ink);text-decoration:none;white-space:nowrap}
+.brand span{background:var(--mint);color:#0b0b0b;border:1.5px solid #0b0b0b;border-radius:999px;padding:2px 8px;margin-inline-start:4px;font-size:13px}
+.nl{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin-inline-start:auto}
+.nl::-webkit-scrollbar{display:none}
+.nl a{color:var(--ink);text-decoration:none;font-weight:600;font-size:14.5px;padding:8px 10px;border-radius:999px;white-space:nowrap}
+.nl a:hover{background:var(--mint);color:#0b0b0b}
+html{scroll-padding-top:64px}
+.herobtns{display:flex;flex-wrap:wrap;gap:10px;margin-top:16px}
+.bestg{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:12px;margin-top:12px}
+.bl{border:2px solid var(--line);border-radius:14px;padding:14px 16px;background:var(--panel)}
+.bl h3{font:700 18px/1.2 "Space Grotesk",sans-serif;margin:0 0 4px}
+.bl p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.bl ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.bl li{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}
+.bl li::before{content:"→";font-weight:700}
+.bl a{font-weight:600}
+.bl small{color:var(--mute)}
+.filt{margin:6px 0 14px;display:grid;gap:10px}
+.chipsel{display:flex;flex-wrap:wrap;gap:8px}
+.chipsel button{font:600 14px/1 Inter,system-ui,sans-serif;padding:9px 13px;border-radius:999px;border:2px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.chipsel button.on{background:#0b0b0b;color:#fff;border-color:#0b0b0b}
+.chipsel button.on::before{content:"✓ "}
+.fr{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.fr select{font:inherit;padding:8px 10px;border:2px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-inline-start:6px}
+.fcount{color:var(--mute);font-size:14px}
+.fempty{padding:12px 0}
+.foot{border-top:2px solid var(--line);margin-top:30px;padding:24px 0 30px;background:var(--panel)}
+.fg{display:grid;grid-template-columns:1.2fr 1fr 2fr;gap:20px}
+.foot h3{font:700 16px/1.2 "Space Grotesk",sans-serif;margin:0 0 8px}
+.foot p{margin:0 0 8px;color:var(--mute);font-size:14px}
+.foot ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+.fcards{grid-template-columns:repeat(2,minmax(0,1fr))}
+.foot a{color:var(--ink)}
+@media(max-width:700px){.fg{grid-template-columns:1fr}.brand span{display:none}.nl a{padding:8px 7px;font-size:14px}.chipsel button{font-size:13px;padding:8px 11px}}
+.herobtns .btn.p{background:#0b0b0b;color:#fff;border-color:#0b0b0b}

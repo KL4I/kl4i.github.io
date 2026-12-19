@@ -15,7 +15,7 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=6">
+<link rel="stylesheet" href="style.css?v=7">
 </head>
 <body>
 
@@ -27,12 +27,20 @@
 .soc a .me{display:flex;align-items:center;gap:10px}
 .soc a img{width:32px;height:32px;border-radius:50%;border:1.5px solid var(--line);flex:none}
 </style>
+<nav class="topnav" aria-label="Main">
+  <div class="wrap nv">
+    <a class="brand" href="./">KLAI <span>Crypto Cards</span></a>
+    <div class="nl"><a href="#cards">Cards</a><a href="#globe-sec">Globe</a><a href="compare/">Compare</a><a href="#best">Best for</a><a href="guide/">Guide</a></div>
+  </div>
+</nav>
+
 <header class="mast">
   <div class="wrap cover">
     <div>
       <h1>Crypto Cards</h1>
       <p>Crypto cards &amp; neobanks I use. Compare fees, limits and countries, then grab my code.</p>
       <div class="tags"><span>Crypto cards</span><span>Neobanks</span><span>Stablecoins</span><span>Cashback</span></div>
+      <div class="herobtns"><a class="btn p" href="#cards"><span>Explore <span data-count>all</span> cards</span></a><a class="btn" href="#globe-sec">Spin the globe</a></div>
     </div>
     <svg class="art" viewBox="0 0 520 300" role="img" aria-label="Illustration of crypto payment cards and stablecoin coins">
       <defs>
@@ -79,7 +87,7 @@
 </header>
 
 <main class="wrap">
-  <section class="sec">
+  <section class="sec" id="globe-sec">
     <h2>Is it available in your country?</h2>
     <div class="ck" id="checker"></div>
     <div class="morebar"><a class="btn p" href="compare/">Compare all cards in one table</a></div>
@@ -94,10 +102,30 @@
     </ul>
   </section>
 
-  <section class="sec">
+  <section class="sec" id="best">
+    <h2>Best for…</h2>
+    <p class="src">Picks based on each card's published fees and features. Tap a card for the details and sources.</p>
+    <div class="bestg">
+      <div class="bl"><h3>No fee on USD spending</h3><p>Pay in dollars without a conversion or FX fee.</p><ul><li><a href="kast/">KAST</a></li><li><a href="cashi/">Cashi</a></li><li><a href="jupiter/">Jupiter Card</a></li><li><a href="etherfi/">ether.fi Cash</a></li><li><a href="plasma/">Plasma One</a></li></ul></div>
+      <div class="bl"><h3>Physical card &amp; ATM cash</h3><p>A real card for shops and cash machines.</p><ul><li><a href="redotpay/">RedotPay</a></li><li><a href="kast/">KAST</a></li><li><a href="bybit/">Bybit Card</a></li><li><a href="wirex/">Wirex One</a></li></ul></div>
+      <div class="bl"><h3>Cashback</h3><p>Money back on everyday spending.</p><ul><li><a href="etherfi/">ether.fi Cash</a> <small>3% on first $2,000/mo</small></li><li><a href="kast/">KAST</a> <small>1.5% to 3%</small></li><li><a href="cashi/">Cashi</a> <small>3-2-1 by category</small></li><li><a href="jupiter/">Jupiter Card</a> <small>2%</small></li></ul></div>
+      <div class="bl"><h3>Self-custody</h3><p>Your crypto stays in your own wallet or vault.</p><ul><li><a href="etherfi/">ether.fi Cash</a></li><li><a href="plasma/">Plasma One</a></li><li><a href="peanut/">Peanut</a></li></ul></div>
+      <div class="bl"><h3>Euro &amp; bank account</h3><p>An IBAN or a euro card for Europe.</p><ul><li><a href="dukascopy/">Dukascopy Bank</a> <small>Swiss IBAN</small></li><li><a href="kolo/">Kolo</a> <small>EUR card</small></li><li><a href="wirex/">Wirex One</a></li></ul></div>
+      <div class="bl"><h3>Top up with local money</h3><p>Fund your card without buying crypto first.</p><ul><li><a href="cashi/">Cashi</a> <small>~20 currencies</small></li><li><a href="zypto/">Zypto</a> <small>MoneyGram cash</small></li><li><a href="etherfi/">ether.fi Cash</a> <small>bank transfers</small></li></ul></div>
+    </div>
+  </section>
+
+  <section class="sec" id="cards">
     <h2>Crypto cards &amp; neobanks</h2>
+    <div class="filt" id="filt">
+      <div class="chipsel" role="group" aria-label="Filter cards">
+        <button type="button" data-f="free">Free card</button><button type="button" data-f="apple">Apple Pay</button><button type="button" data-f="google">Google Pay</button><button type="button" data-f="physical">Physical card</button><button type="button" data-f="atm">ATM cash</button><button type="button" data-f="cashback">Cashback</button><button type="button" data-f="self">Self-custody</button><button type="button" data-f="reward">Sign-up reward</button>
+      </div>
+      <div class="fr"><label>Sort <select id="sort"><option value="">My picks</option><option value="name">Name A–Z</option><option value="new">Recently checked</option></select></label><span class="fcount" id="fcount" aria-live="polite"></span></div>
+    </div>
     <ul class="grid" id="grid"></ul>
-    <p class="src">"Checked" is the last date I reviewed that card's fees, limits and countries against official sources.</p>
+    <p class="fempty" id="fempty" hidden>No card matches all these filters. <button type="button" class="linkbtn" id="fclear">Clear filters</button></p>
+    <p class="src">"Checked" is the last date I reviewed that card's fees, limits and countries against official sources. Some features depend on your region or plan: open the card for details.</p>
   </section>
 
   <section class="sec">
@@ -107,6 +135,15 @@
 
   <p class="note">These are my referral links and codes: I may get a reward if you sign up with them. Check each provider's fees, terms and availability in your country on their official site before you join. Nothing here is financial advice.</p>
 </main>
+
+<footer class="foot">
+  <div class="wrap fg">
+    <div><h3>Crypto Cards by KLAI</h3><p>Crypto cards and neobanks I use, with fees, limits and countries checked against official sources.</p><p><a href="https://x.com/KlaionX" target="_blank" rel="noopener">X @KlaionX</a></p></div>
+    <div><h3>Explore</h3><ul><li><a href="./#cards">All cards</a></li><li><a href="./#globe-sec">Country checker</a></li><li><a href="compare/">Compare table</a></li><li><a href="./#best">Best for…</a></li><li><a href="guide/">How to choose a card</a></li></ul></div>
+    <div><h3>Cards</h3><ul class="fcards" id="fcards"></ul></div>
+  </div>
+  <p class="wrap src">Referral links: I may get a reward if you sign up. Not financial advice.</p>
+</footer>
 
 <script src="site.js"></script>
 <script>
@@ -176,6 +213,50 @@
         ${o.checked ? `<div class="chk">Checked ${fmt(o.checked)}</div>` : ""}
       </div>
     </li>`).join("");
+
+  // directory: features, filters, sort, footer list
+  const FEAT = {
+    redotpay:"apple google physical atm", plasma:"free apple google physical atm cashback self", wirex:"free apple google physical atm cashback",
+    okxmoney:"physical cashback", kast:"free apple google physical atm cashback", bitget:"free apple google physical atm cashback",
+    jupiter:"free apple google physical atm cashback", bybit:"free apple google physical atm cashback", bybitmc:"free apple google physical atm cashback",
+    kolo:"free apple google atm cashback", peanut:"free apple google self", zypto:"free apple google physical", cashi:"free google cashback",
+    pionex:"free apple google physical atm cashback", etherfi:"free apple google physical atm cashback self", okx:"free apple google cashback",
+    dukascopy:"physical atm"
+  };
+  const order = offers.map(o => o.id);
+  const on = new Set();
+  const grid = document.getElementById("grid");
+  function applyFilters() {
+    const sort = document.getElementById("sort").value;
+    const tiles = [...grid.children];
+    tiles.sort((a, b) => {
+      const A = offers.find(o => o.id === a.dataset.id), B = offers.find(o => o.id === b.dataset.id);
+      if (sort === "name") return A.name.localeCompare(B.name);
+      if (sort === "new") return (B.checked || "").localeCompare(A.checked || "") || order.indexOf(A.id) - order.indexOf(B.id);
+      return order.indexOf(A.id) - order.indexOf(B.id);
+    }).forEach(el => grid.appendChild(el));
+    let n = 0;
+    tiles.forEach(el => {
+      const o = offers.find(x => x.id === el.dataset.id);
+      const f = (FEAT[o.id] || "") + (o.reward ? " reward" : "");
+      const ok = [...on].every(k => f.split(" ").includes(k));
+      el.style.display = ok ? "" : "none"; if (ok) n++;
+    });
+    document.getElementById("fcount").textContent = on.size ? `${n} of ${tiles.length} cards` : `${tiles.length} cards`;
+    document.getElementById("fempty").hidden = n > 0;
+  }
+  document.querySelectorAll("#filt [data-f]").forEach(b => b.addEventListener("click", () => {
+    const k = b.dataset.f; on.has(k) ? on.delete(k) : on.add(k);
+    b.classList.toggle("on", on.has(k)); b.setAttribute("aria-pressed", on.has(k));
+    applyFilters();
+  }));
+  document.getElementById("sort").addEventListener("change", applyFilters);
+  document.getElementById("fclear").addEventListener("click", () => {
+    on.clear(); document.querySelectorAll("#filt [data-f]").forEach(b => { b.classList.remove("on"); b.setAttribute("aria-pressed", "false"); }); applyFilters();
+  });
+  document.querySelectorAll("[data-count]").forEach(e => e.textContent = offers.length);
+  document.getElementById("fcards").innerHTML = offers.map(o => `<li><a href="${esc(o.page)}">${esc(o.name)}</a></li>`).join("");
+  applyFilters();
 
   document.getElementById("soc").innerHTML = socials.map(s =>
     `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="me">${s.avatar ? `<img src="${esc(s.avatar)}" alt="KLAI" width="32" height="32">` : ""}${esc(s.name)}</span> <span>${esc(s.handle)}</span></a>`).join("");
