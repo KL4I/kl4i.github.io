@@ -163,4 +163,4 @@ table.cmp td.y{font-weight:600}
 @keyframes rwb-w{0%,100%{transform:rotate(12deg)}50%{transform:rotate(4deg) translateY(-2px)}}
 @keyframes rwb-wr{0%,100%{transform:rotate(-12deg)}50%{transform:rotate(-4deg) translateY(-2px)}}
 @media(prefers-reduced-motion:reduce){.rwb{animation:none}}
-@media(max-width:600px){.rwb{top:-24px;inset-inline-end:-6px}.rwb .gi{width:52px;height:52px}.rwb>span{font-size:12.5px;padding:0 7px;margin-top:-12px}.tk .rwb{top:-20px}.tk .rwb .gi{width:46px;height:46px}}
+@media(max-width:600px){.rwb{top:-24px;inset-inline-end:-6px}.rwb .gi{width:52px;height:52px}.rwb>span{font-size:12.5px;padding:0 7px;margin-top:-12px}.tk .rwb{top:-20px;inset-inline-end:-16px}.tk .rwb .gi{width:46px;height:46px}.tk .rwb>span{font-size:10.5px;padding:0 5px;border-width:1.5px}}
