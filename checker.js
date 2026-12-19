@@ -3,7 +3,7 @@
 (function () {
   const AR = document.documentElement.lang === "ar";
   const T = AR ? {
-    pick: "اختر دولة إقامتك", all: "كل الدول",
+    pick: "اختر دولة إقامتك", type: "أو اكتب اسم دولتك", all: "كل الدول",
     yes: "متاحة", virtual: "البطاقة الافتراضية فقط", open: "غير محظورة في هذه الدولة",
     check: "تحقّق من التطبيق", eu: "بطاقة Bybit EU منفصلة (رابطي لا ينطبق)",
     count: (n, c) => `البطاقات المتاحة أو التي تستحق التحقق في ${c}: ${n}. كل البطاقات تبقى ظاهرة أدناه مع حالتها.`,
@@ -11,7 +11,7 @@
     foot: "حسب قوائم الدول الرسمية في صفحة كل بطاقة. الإتاحة قد تتغير، والتطبيق هو المرجع النهائي.",
     signup: "سجّل", info: "التفاصيل", no: "غير متاحة"
   } : {
-    pick: "Pick the country you live in", all: "All countries",
+    pick: "Pick the country you live in", type: "Or type your country", all: "All countries",
     yes: "Available", virtual: "Virtual card only", open: "Not blocked in this country",
     check: "Check in the app", eu: "Separate Bybit EU card (my link doesn't apply)",
     count: (n, c) => `${n} cards to consider in ${c}. All cards stay listed below with their status.`,
@@ -52,11 +52,19 @@
   window.kStatus = status;
   box.innerHTML = `
     <div class="globe" id="globe"></div>
+    <input class="ck-in" id="ck-in" type="search" list="ck-dl" placeholder="${T.type}" aria-label="${T.type}" autocomplete="off">
+    <datalist id="ck-dl">${Object.keys(C).map(cc => `<option value="${C[cc][li]}">`).join("")}</datalist>
     <label class="ck-l" for="ck-sel">${T.pick}</label>
     <select id="ck-sel"><option value="">${T.all}</option>${opts}</select>
     <p class="ck-r" id="ck-r" aria-live="polite"></p>
     <ul class="ck-list" id="ck-list"></ul>
     <p class="src">${T.foot}</p>`;
+  const inp = box.querySelector("#ck-in");
+  inp.addEventListener("input", () => {
+    const q = inp.value.trim().toLowerCase(); if (!q) return;
+    const cc = Object.keys(C).find(k => C[k][li].toLowerCase() === q || C[k][0].toLowerCase() === q);
+    if (cc) { window.kSelect(cc); inp.blur(); }
+  });
   const sel = box.querySelector("select"), out = box.querySelector("#ck-r"), list = box.querySelector("#ck-list");
   const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
   let showAll = false;

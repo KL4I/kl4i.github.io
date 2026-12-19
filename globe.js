@@ -6,13 +6,14 @@
   const AR = document.documentElement.lang === "ar";
   const C = window.KCOUNTRIES, R = window.KRULES, IDS = Object.keys(R);
   const T = AR
-    ? { hint: "اسحب لتدوير الأرض، واضغط على دولة لرؤية البطاقات المتاحة فيها.", more: "بطاقات مؤكدة أكثر", fewer: "أقل", zin: "تكبير", zout: "تصغير", cards: (a, b) => `${a} مؤكدة · ${b} للتحقق من التطبيق`, credit: "الخريطة: Natural Earth" }
-    : { hint: "Drag to spin the Earth, tap a country to see its cards.", more: "More confirmed cards", fewer: "Fewer", zin: "Zoom in", zout: "Zoom out", cards: (a, b) => `${a} confirmed · ${b} to check in app`, credit: "Map: Natural Earth" };
+    ? { hint: "دوّر الأرض بإصبعك في أي اتجاه، واضغط على دولة لرؤية بطاقاتها.", scatter: "بعثر البطاقات", more: "بطاقات مؤكدة أكثر", fewer: "أقل", zin: "تكبير", zout: "تصغير", cards: (a, b) => `${a} مؤكدة · ${b} للتحقق من التطبيق`, credit: "الخريطة: Natural Earth" }
+    : { hint: "Spin the Earth any way with your finger, tap a country to see its cards.", scatter: "Scatter cards", more: "More confirmed cards", fewer: "Fewer", zin: "Zoom in", zout: "Zoom out", cards: (a, b) => `${a} confirmed · ${b} to check in app`, credit: "Map: Natural Earth" };
 
   wrap.innerHTML = `
     <div class="gl-stage"><canvas aria-label="${T.hint}" role="img"></canvas>
       <div class="gl-tip" hidden></div>
-      <div class="gl-zoom"><button type="button" class="btn" data-z="1.25" aria-label="${T.zin}">+</button><button type="button" class="btn" data-z="0.8" aria-label="${T.zout}">−</button></div>
+      <div class="gl-float"></div>
+      <div class="gl-zoom"><button type="button" class="btn" data-z="1.25" aria-label="${T.zin}">+</button><button type="button" class="btn" data-z="0.8" aria-label="${T.zout}">−</button><button type="button" class="btn gl-sc">${T.scatter}</button></div>
     </div>
     <p class="gl-hint">${T.hint}</p>
     <div class="gl-key"><span>${T.fewer}</span><i></i><span>${T.more}</span></div>
@@ -27,6 +28,9 @@
   const grat = d3.geoGraticule10();
   let world = null, size = 0, zoom = 1, rot = [-10, -20, 0], selected = "", hover = "", spinning = !reduce, anim = null;
   const counts = {};
+  const WIN = /Windows/.test(navigator.userAgent);
+  const flag = cc => String.fromCodePoint(...[...cc].map(c => 0x1F1E6 + c.charCodeAt(0) - 65));
+  let marks = [];
 
   // how many cards are confirmed available (not "check" or "no") in each country
   function countFor(cc) {
@@ -78,6 +82,19 @@
         ctx.fillStyle = f.id === selected ? "#0b0b0b" : fill(f.id); ctx.fill();
         ctx.strokeStyle = "rgba(11,11,11,.55)"; ctx.lineWidth = f.id === hover ? 1.6 : 0.5; ctx.stroke();
       }
+      // flags on countries with at least one confirmed card
+      const fr = Math.max(7, Math.min(16, size / 46 * Math.sqrt(zoom)));
+      const front = [-rot[0], -rot[1]];
+      ctx.textAlign = "center"; ctx.textBaseline = "middle";
+      for (const m of marks) {
+        if (zoom < 1.5 && m.a < 0.002 && m.id !== selected) continue;
+        if (d3.geoDistance(m.c, front) > 1.35) continue;
+        const pt = proj(m.c); if (!pt) continue;
+        ctx.beginPath(); ctx.arc(pt[0], pt[1], fr, 0, 2 * Math.PI);
+        ctx.fillStyle = "#fff"; ctx.shadowColor = "rgba(0,0,0,.35)"; ctx.shadowBlur = 4; ctx.fill(); ctx.shadowBlur = 0;
+        if (WIN) { ctx.fillStyle = "#0b0b0b"; ctx.font = `700 ${fr * 0.8}px Inter,sans-serif`; ctx.fillText(m.id, pt[0], pt[1] + 0.5); }
+        else { ctx.font = `${fr * 1.5}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`; ctx.fillText(flag(m.id), pt[0], pt[1] + fr * 0.08); }
+      }
       const s = world.features.find(f => f.id === selected);
       if (s) { ctx.beginPath(); path(s); ctx.strokeStyle = accent; ctx.lineWidth = 2.2; ctx.stroke(); }
     }
@@ -114,6 +131,35 @@
     anim = requestAnimationFrame(step);
   }
 
+  // keep spinning after a flick, slowing down
+  function fling(v) {
+    let [vx, vy] = v, last = performance.now();
+    const step = now => {
+      const dt = now - last; last = now;
+      rot = [rot[0] + vx * dt, Math.max(-80, Math.min(80, rot[1] + vy * dt)), 0];
+      const f = Math.pow(0.94, dt / 16); vx *= f; vy *= f;
+      draw();
+      anim = Math.abs(vx) + Math.abs(vy) > 0.002 ? requestAnimationFrame(step) : null;
+    };
+    anim = requestAnimationFrame(step);
+  }
+
+  // card pictures floating around the globe; "Scatter" tosses new ones
+  const floatBox = wrap.querySelector(".gl-float");
+  const pool = [...document.querySelectorAll(".tk")].map(t => ({ img: t.querySelector("img.face")?.getAttribute("src"), href: t.querySelector("a.tl")?.getAttribute("href"), name: t.querySelector(".n")?.textContent || "" })).filter(c => c.img && c.href);
+  const SLOTS = [[-4, 4, -12], [62, 0, 10], [66, 62, -8], [-2, 66, 9]];
+  function scatter(first) {
+    if (!pool.length) return;
+    const picks = pool.slice().sort(() => Math.random() - .5).slice(0, 4);
+    floatBox.innerHTML = picks.map((c, i) => {
+      const [x, y, r] = SLOTS[i], j = first ? 0 : (Math.random() * 10 - 5);
+      return `<a class="gl-card" href="${c.href}" style="--x:${x + j * .6}%;--y:${y + j}%;--r:${r + j}deg;--d:${i * .08}s" aria-label="${c.name}"><img src="${c.img}" alt="" loading="lazy"></a>`;
+    }).join("");
+    requestAnimationFrame(() => floatBox.querySelectorAll(".gl-card").forEach(a => a.classList.add("in")));
+  }
+  wrap.querySelector(".gl-sc").addEventListener("click", () => scatter(false));
+  scatter(true);
+
   window.kGlobeFocus = cc => {
     selected = cc || ""; spinning = false;
     if (cc) { if (zoom < 1.6) zoom = 1.6; flyTo(cc); } else { zoom = 1; draw(); }
@@ -138,7 +184,9 @@
       const dx = e.clientX - down.x, dy = e.clientY - down.y;
       if (Math.abs(dx) + Math.abs(dy) > 5) down.moved = true;
       const k = 180 / (size * zoom) * 0.9;
-      rot = [down.r[0] + dx * k, down.touch ? down.r[1] : Math.max(-80, Math.min(80, down.r[1] - dy * k)), 0];
+      const now = performance.now(), nr = [down.r[0] + dx * k, Math.max(-80, Math.min(80, down.r[1] - dy * k)), 0];
+      if (down.lt) { const dt = Math.max(1, now - down.lt); down.v = [(nr[0] - rot[0]) / dt, (nr[1] - rot[1]) / dt]; }
+      down.lt = now; rot = nr;
       draw(); tip.hidden = true; return;
     }
     if (e.pointerType !== "mouse") return;
@@ -151,7 +199,8 @@
   });
   const end = e => {
     if (!down || e.pointerId !== down.id) return;
-    const moved = down.moved; down = null;
+    const moved = down.moved, v = down.v, lt = down.lt; down = null;
+    if (moved && v && performance.now() - lt < 80 && !reduce) fling(v);
     if (!moved && e.type === "pointerup") {
       const b = canvas.getBoundingClientRect();
       const cc = pick(e.clientX - b.left, e.clientY - b.top);
@@ -169,6 +218,7 @@
   resize();
   fetch(new URL("world.json", document.baseURI)).then(r => r.json()).then(w => {
     world = w;
+    marks = w.features.filter(f => C[f.id] && countFor(f.id)[0] > 0).map(f => ({ id: f.id, c: d3.geoCentroid(f), a: d3.geoArea(f) }));
     const cur = document.getElementById("ck-sel");
     if (cur && cur.value) { selected = cur.value; spinning = false; flyTo(cur.value); } else draw();
     if (spinning) requestAnimationFrame(tick);

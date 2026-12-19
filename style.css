@@ -309,3 +309,19 @@ table.cmp{box-shadow:none;border:0;border-radius:0;overflow:visible}
 .bt h3{font-size:22px;margin-bottom:8px}
 .bt p{font-size:16px}
 @media(max-width:600px){.need-lead{font-size:15px}.bt{padding:12px 12px 14px}.fan{height:92px;margin-bottom:12px}.fan img{border-radius:7px}.fan img:nth-child(1){top:16px}.fan img:nth-child(2){top:9px}.fan img:nth-child(3){top:2px}.bt h3{font-size:17px}.bt p{font-size:13.5px}}
+/* globe v2: free spin, floating cards, flags */
+.globe canvas{touch-action:none}
+.gl-stage{position:relative;padding:8px 0 56px}
+.gl-float{position:absolute;inset:0 0 48px;pointer-events:none}
+.gl-card{position:absolute;left:var(--x);top:var(--y);width:36%;max-width:200px;pointer-events:auto;transform:translate(40%,40%) rotate(0deg) scale(.3);opacity:0;transition:transform .7s cubic-bezier(.2,1.4,.4,1) var(--d),opacity .4s ease var(--d);z-index:2}
+.gl-card.in{transform:rotate(var(--r));opacity:1}
+.gl-card img{display:block;width:100%;aspect-ratio:936/592;object-fit:cover;border-radius:12px;box-shadow:0 12px 28px rgba(16,24,40,.35);animation:gl-bob 4.5s ease-in-out infinite;animation-delay:var(--d)}
+.gl-card:nth-child(2) img{animation-duration:5.2s}.gl-card:nth-child(3) img{animation-duration:4.8s}.gl-card:nth-child(4) img{animation-duration:5.6s}
+.gl-card:hover img{box-shadow:0 16px 36px rgba(16,24,40,.45)}
+@keyframes gl-bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-8px)}}
+.gl-zoom{position:absolute;inset-inline:0;bottom:0;display:flex;flex-direction:row;justify-content:center;gap:8px;z-index:3}
+.gl-zoom .btn{width:auto;min-width:44px;padding:0 14px;font-size:18px}
+.gl-zoom .gl-sc{font-size:15px}
+.ck-in{width:100%;min-height:48px;font:inherit;font-size:16px;padding:0 14px;border:1px solid var(--line);border-radius:12px;background:var(--panel);color:var(--ink);margin-bottom:10px}
+@media(max-width:600px){.gl-card{width:38%}.gl-card img{border-radius:8px}}
+@media(prefers-reduced-motion:reduce){.gl-card{transition:none}.gl-card img{animation:none}}
