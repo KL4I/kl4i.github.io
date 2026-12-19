@@ -138,7 +138,7 @@
      codes:[{label:"Invite code", code:"klai"}], link:"https://peanut.me/invite?code=klai&utm_source=app&utm_medium=referral&utm_campaign=referral&utm_content=invite_modal"},
     {id:"zypto", best:"Cash top-up (MoneyGram)", checked:"2026-12-12", name:"Zypto", desc:"Reloadable Visa card loaded from your crypto wallet, KuCoin Pay or MoneyGram cash.", img:"cards/zypto.jpg", page:"zypto/",
      codes:[], link:"https://ref.zypto.com/Lo1K2Mn5gVb"},
-    {id:"cashi", best:"Local-money top-ups", checked:"2026-12-18", name:"Cashi", desc:"Free virtual Visa card for USDT and USDC, 3-2-1 cashback and no fee on USD payments.", img:"cards/cashi.jpg", page:"cashi/",
+    {id:"cashi", reward:"Get $5 credit after you spend $50", best:"Local-money top-ups", checked:"2026-12-18", name:"Cashi", desc:"Free virtual Visa card for USDT and USDC, 3-2-1 cashback and no fee on USD payments.", img:"cards/cashi.jpg", page:"cashi/",
      codes:[], link:"https://refer.cashi.com/ahmed6412"},
     {id:"pionex", best:"1% cashback + 5% on balance", checked:"2026-12-18", name:"Pionex Card", desc:"Free virtual card that spends USDT from your Pionex account, with 1% cashback.", img:"cards/pionex.jpg", page:"pionex/",
      codes:[], link:"https://accounts.pionex.com/en/signUp?r=01a79d1nEfL"},
@@ -167,6 +167,7 @@
         ${o.codes.map(c => `
         <div class="cr"><div class="t"><div class="lb">${esc(c.label)}</div><div class="code">${esc(c.code)}</div></div>
           <button class="btn" data-code="${esc(c.code)}">Copy</button></div>`).join("")}
+        ${o.reward ? `<div class="rw"><svg class="gi" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 7h-2.2A3 3 0 0 0 12 3.8 3 3 0 0 0 6.2 7H4a1 1 0 0 0-1 1v3a1 1 0 0 0 1 1h1v8a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-8h1a1 1 0 0 0 1-1V8a1 1 0 0 0-1-1Zm-5-2a1 1 0 1 1 0 2h-2V6a1 1 0 0 1 2-1ZM9 5a1 1 0 0 1 2 1v1H9a1 1 0 1 1 0-2Zm-4 4h6v1H5Zm2 3h4v7H7Zm10 7h-4v-7h4Zm2-9h-6V9h6Z" fill="currentColor"/></svg><span>${esc(o.reward)}</span></div>` : ""}
         <div class="acts">
           ${o.page ? `<a class="btn" href="${esc(o.page)}">More info</a>` : ""}
           ${o.link ? `<a class="btn p" href="${esc(o.link)}" target="_blank" rel="noopener">Sign up</a>` : ""}
