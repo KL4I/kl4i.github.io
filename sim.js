@@ -15,16 +15,22 @@
     if (f.load && (!opts || opts.load !== false)) { lo *= 1 + f.load / 100; hi *= 1 + f.load / 100; }
     return { base, lo, hi };
   }
-  const money = v => "$" + (v < 10 ? v.toFixed(2) : v < 1000 ? v.toFixed(2) : Math.round(v).toLocaleString("en-US"));
+  const AR = document.documentElement.lang === "ar";
+  const num = v => v < 1000 ? v.toFixed(2) : Math.round(v).toLocaleString("en-US");
+  const iso = s => AR ? "\u2066" + s + "\u2069" : s; // keep numbers left-to-right inside Arabic text
+  const money = v => AR ? iso(num(v) + "$") : "$" + num(v);
+  const pc = v => iso(v.toFixed(1) + "%");
   function fmt(r) {
-    if (!r) return "Not published";
-    return Math.abs(r.hi - r.lo) < 0.005 ? money(r.lo) : `${money(r.lo)}–${money(r.hi).slice(1)}`;
+    if (!r) return AR ? "غير منشور" : "Not published";
+    if (Math.abs(r.hi - r.lo) < 0.005) return money(r.lo);
+    return AR ? iso(`${num(r.lo)}–${num(r.hi)}$`) : `$${num(r.lo)}–${num(r.hi)}`;
   }
   function feeText(r) {
     if (!r) return "";
     const a = r.lo - r.base, b = r.hi - r.base, pa = a / r.base * 100, pb = b / r.base * 100;
-    if (a < 0.005 && b < 0.005) return "No fees";
+    if (a < 0.005 && b < 0.005) return AR ? "بدون رسوم" : "No fees";
     const same = Math.abs(b - a) < 0.005;
+    if (AR) return same ? `رسوم: ${iso("+" + num(a) + "$")} (${pc(pa)})` : `رسوم: من ${iso("+" + num(a) + "$")} إلى ${iso("+" + num(b) + "$")} (${pc(pa)} إلى ${pc(pb)})`;
     return same ? `+${money(a)} in fees (${pa.toFixed(1)}%)` : `+${money(a)} to ${money(b)} in fees (${pa.toFixed(1)}% to ${pb.toFixed(1)}%)`;
   }
   // Live ECB reference rate, with a fixed fallback.

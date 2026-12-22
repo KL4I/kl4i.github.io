@@ -327,3 +327,5 @@ table.cmp{box-shadow:none;border:0;border-radius:0;overflow:visible}
 @media(prefers-reduced-motion:reduce){.gl-card{transition:none}.gl-card img{animation:none}}
 .topnav .nl{margin-inline-start:0}
 .hero .cflink{margin-top:10px;font-size:14.5px}
+
+.nl a{flex:none}.nl{min-width:0}
