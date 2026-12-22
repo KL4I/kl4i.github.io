@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1 vs 1: compare two crypto cards side by side | KLAI</title>
+<meta name="description" content="Pick any two crypto cards and compare price, fees, wallets, ATM, countries and the real cost of a coffee, side by side.">
+<meta property="og:title" content="1 vs 1: compare two crypto cards | KLAI">
+<meta property="og:description" content="Pick two cards and see them side by side, including what a €2 coffee really costs.">
+<meta property="og:url" content="https://kl4i.github.io/vs/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kl4i.github.io/og-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kl4i.github.io/og-v3.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<style>
+.vs-h1{font-size:clamp(30px,7.5vw,52px);letter-spacing:-.02em;margin:28px 0 6px}
+.vs-pick{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center;margin-top:16px}
+.vs-pick select{width:100%;min-height:48px;font:600 16px Inter,sans-serif;padding:0 12px;border:1px solid var(--line);border-radius:14px;background:var(--panel);color:var(--ink);box-shadow:var(--shadow)}
+.swap{all:unset;cursor:pointer;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:#0b0b0b;color:#fff;font-size:18px;transition:transform .3s}
+.swap:hover{transform:rotate(180deg)}
+.stage{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:24px;margin:28px 0 10px;perspective:1200px}
+.vc{display:flex;flex-direction:column;align-items:center;text-align:center}
+.vc .pic{position:relative;width:100%;max-width:360px;aspect-ratio:936/592;border-radius:16px;overflow:visible;transform-style:preserve-3d;animation:float 5s ease-in-out infinite}
+.vc:nth-child(2) .pic{animation-delay:-2.5s}
+.vc img{width:100%;height:100%;object-fit:cover;border-radius:16px;box-shadow:0 18px 40px rgba(16,24,40,.28);display:block}
+.vc .pic.flip{animation:flipin .7s cubic-bezier(.2,1.2,.4,1) both, float 5s ease-in-out .7s infinite}
+.vc:first-child .pic{transform:rotate(-4deg)}.vc:nth-child(2) .pic{transform:rotate(4deg)}
+@keyframes flipin{from{transform:rotateY(90deg) scale(.8);opacity:0}to{transform:rotateY(0) scale(1);opacity:1}}
+@keyframes float{0%,100%{translate:0 0}50%{translate:0 -8px}}
+.vc h2{font:700 22px/1.2 "Space Grotesk",sans-serif;margin:16px 0 2px}
+.vc .lb{color:var(--accent-ink);font-weight:700;font-size:14px}
+.vc .kv{align-items:center;padding-top:8px}
+.vsb{position:absolute;left:50%;top:clamp(40px,12vw,110px);transform:translate(-50%,0);width:64px;height:64px;border-radius:50%;background:#0b0b0b;color:#fff;display:grid;place-items:center;font:800 22px/1 "Space Grotesk",sans-serif;box-shadow:0 10px 24px rgba(0,0,0,.3);z-index:2;animation:pulse 2.4s ease-in-out infinite}
+@keyframes pulse{0%,100%{scale:1}50%{scale:1.08}}
+.vt{width:100%;margin-top:18px}
+.vt th{width:28%;font-size:14px;color:var(--mute);font-weight:600}
+.vt td{width:36%;font-size:15px;vertical-align:top}
+.vt td.win{background:color-mix(in srgb,#2bb673 14%,transparent);font-weight:700}
+.vt tr.coffee th{color:var(--ink)}
+.acts2{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:16px}
+.acts2>div{display:flex;flex-direction:column;gap:8px}
+.vs-note{margin-top:10px}
+@media(max-width:600px){.stage{gap:12px}.vsb{width:46px;height:46px;font-size:16px;top:16vw}.vc h2{font-size:17px}.vt th,.vt td{font-size:13px;padding:9px 8px}.vt th{width:26%}.vc .kv b{font-size:22px}}
+@media(prefers-reduced-motion:reduce){.vc .pic,.vsb{animation:none}}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Main">
+  <div class="wrap nv">
+    <div class="nl"><a href="../#cards">Cards</a><a href="../#globe-sec">Globe</a><a href="../compare/">Compare</a><a href="../vs/">1 vs 1</a><a href="../coffee/">Coffee test</a><a href="../guide/">Guide</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <h1 class="vs-h1">1 vs 1</h1>
+  <p class="lead">Pick two cards and see them side by side, including what a €2 coffee really costs.</p>
+  <div class="vs-pick">
+    <select id="a" aria-label="First card"></select>
+    <button class="swap" id="swap" type="button" aria-label="Swap cards">⇄</button>
+    <select id="b" aria-label="Second card"></select>
+  </div>
+
+  <div class="stage" id="stage"></div>
+  <table class="vt" id="vt"></table>
+  <div class="acts2" id="acts"></div>
+  <p class="src vs-note">From each card's page on this site; the green cell is the better value where there's a clear winner. Coffee cost uses each card's published fees and the ECB EUR/USD rate (Frankfurter, frankfurter.dev). Ranges depend on plan or country.</p>
+  <p class="note">Card links on this site are my referral links: I may get a reward if you sign up. Not financial advice.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap fg">
+    <div><h3>Crypto Cards by KLAI</h3><p>Crypto cards and neobanks I use, with fees, limits and countries checked against official sources.</p><p><a href="https://x.com/KlaionX" target="_blank" rel="noopener">X @KlaionX</a></p></div>
+    <div><h3>Explore</h3><ul><li><a href="../#cards">All cards</a></li><li><a href="../#globe-sec">Country checker</a></li><li><a href="../compare/">Compare table</a></li><li><a href="../vs/">1 vs 1</a></li><li><a href="../coffee/">Coffee test</a></li><li><a href="../guide/">How to choose a card</a></li></ul></div>
+  </div>
+</footer>
+
+<template id="giftsrc"><svg class="gi" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gbx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gsd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#c2410c"/></linearGradient><linearGradient id="grb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9184a"/></linearGradient></defs><path d="M10 28 32 36v24L10 52Z" fill="url(#gbx)"/><path d="M32 36 54 28v24L32 60Z" fill="url(#gsd)"/><path d="M6 22 32 30v8L6 30Z" fill="#ffe680"/><path d="M32 30 58 22v8L32 38Z" fill="#fbbf24"/><path d="M6 22 32 14l26 8-26 8Z" fill="#fff1a8"/><path d="M18 18 44 26v10l-6 2V28L12 20Z" fill="url(#grb)"/><path d="M28 34 34 36v24l-6-2Z" fill="#e11d48"/><path d="M32 18c-6-10-16-10-15-4 1 5 9 6 15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><path d="M32 18c6-10 16-10 15-4-1 5-9 6-15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><circle cx="32" cy="18" r="3.2" fill="#c9184a"/></svg></template>
+<script src="../cards-data.js?v=1"></script>
+<script src="../sim.js?v=1"></script>
+<script>
+(function () {
+  const S = window.KSIM, CARDS = window.KCARDS, by = id => CARDS.find(c => c.id === id);
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const opts = CARDS.map(c => `<option value="${c.id}">${esc(c.name)}</option>`).join("");
+  $("a").innerHTML = opts; $("b").innerHTML = opts;
+  const q = new URLSearchParams(location.search);
+  $("a").value = by(q.get("a")) ? q.get("a") : "redotpay";
+  $("b").value = by(q.get("b")) ? q.get("b") : "etherfi";
+  let rate = S.FALLBACK.rate;
+  S.getRate().then(r => { rate = r.rate; render(false); });
+
+  const ROWS = ["Card price", "Monthly fee", "Non-USD / FX fee", "Apple Pay", "Google Pay", "Physical card", "ATM", "Countries"];
+  const coffee = c => S.cost(c, 2, "EUR", rate, { load: true });
+  function render(anim) {
+    const A = by($("a").value), B = by($("b").value);
+    const pic = c => `<div class="pic${anim ? " flip" : ""}"><img src="../${esc(c.img)}" alt="${esc(c.name)} card">
+      ${c.reward ? `<span class="rwb" title="${esc(c.rwt)}" style="top:-16px">${document.querySelector("#giftsrc").innerHTML}<span>${esc(c.reward)}</span></span>` : ""}</div>`;
+    const head = c => `<div class="vc">${pic(c)}<h2>${esc(c.name)}</h2><div class="lb">${esc(c.best)}</div>
+      ${c.stat && c.stat[1] ? `<div class="kv"><b>${esc(c.stat[1])}</b><span>${esc(c.stat[2])}</span></div>` : ""}</div>`;
+    $("stage").innerHTML = head(A) + head(B) + `<div class="vsb">VS</div>`;
+    const ca = coffee(A), cb = coffee(B);
+    const mid = r => r ? (r.lo + r.hi) / 2 : Infinity;
+    const cw = mid(ca) < mid(cb) - 0.005 ? 0 : mid(cb) < mid(ca) - 0.005 ? 1 : -1;
+    const yes = v => /^(Yes|Y)$/i.test(v);
+    let rows = `<tr class="coffee"><th>☕ €2 coffee really costs</th><td class="${cw === 0 ? "win" : ""}">${esc(S.fmt(ca))}<br><small>${esc(S.feeText(ca))}</small></td><td class="${cw === 1 ? "win" : ""}">${esc(S.fmt(cb))}<br><small>${esc(S.feeText(cb))}</small></td></tr>`;
+    rows += `<tr><th>Sign-up reward</th><td>${esc(A.rwt ? A.rwt.replace(/^Sign-up reward: /, "") : "—")}</td><td>${esc(B.rwt ? B.rwt.replace(/^Sign-up reward: /, "") : "—")}</td></tr>`;
+    for (const k of ROWS) {
+      const va = A.facts[k] || "—", vb = B.facts[k] || "—";
+      let wa = "", wb = "";
+      if (["Apple Pay", "Google Pay", "Physical card"].includes(k) && yes(va) !== yes(vb)) { wa = yes(va) ? "win" : ""; wb = yes(vb) ? "win" : ""; }
+      rows += `<tr><th>${esc(k)}</th><td class="${wa}">${esc(va)}</td><td class="${wb}">${esc(vb)}</td></tr>`;
+    }
+    $("vt").innerHTML = `<tbody>${rows}</tbody>`;
+    const act = c => `<div><a class="btn" href="../${esc(c.page)}">${esc(c.name)} details</a><a class="btn p" href="${esc(c.link)}" target="_blank" rel="noopener">Sign up</a><a class="btn" href="../coffee/?card=${esc(c.id)}">☕ Coffee test</a></div>`;
+    $("acts").innerHTML = act(A) + act(B);
+    history.replaceState(null, "", `?a=${A.id}&b=${B.id}`);
+  }
+  $("a").addEventListener("change", () => render(true));
+  $("b").addEventListener("change", () => render(true));
+  $("swap").addEventListener("click", () => { const t = $("a").value; $("a").value = $("b").value; $("b").value = t; render(true); });
+  render(true);
+})();
+</script>
+
+</body>
+</html>

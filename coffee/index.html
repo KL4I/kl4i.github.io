@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Card simulation for paying coffee: what a crypto card really costs | KLAI</title>
+<meta name="description" content="Type a price in EUR or USD and see what each crypto card really charges you, fees included. Try a €2 coffee.">
+<meta property="og:title" content="Card simulation for paying coffee | KLAI">
+<meta property="og:description" content="How much does a €2 coffee really cost with each crypto card? Fees included.">
+<meta property="og:url" content="https://kl4i.github.io/coffee/">
+<meta property="og:type" content="website">
+<meta property="og:image" content="https://kl4i.github.io/og-v3.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://kl4i.github.io/og-v3.jpg">
+<link rel="icon" type="image/svg+xml" href="../favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
+<link rel="apple-touch-icon" href="../apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css?v=14">
+<style>
+.cf-hero{display:grid;grid-template-columns:1fr auto;align-items:center;gap:20px;padding-top:28px}
+.cf-hero h1{font-size:clamp(30px,7.5vw,52px);line-height:1.02;letter-spacing:-.02em;margin:0 0 10px}
+.cup{width:150px;height:150px}
+.cup .steam path{stroke:#9aa1ad;stroke-width:5;fill:none;stroke-linecap:round;opacity:0;animation:steam 3s ease-in-out infinite}
+.cup .steam path:nth-child(2){animation-delay:1s}.cup .steam path:nth-child(3){animation-delay:2s}
+@keyframes steam{0%{opacity:0;transform:translateY(8px)}40%{opacity:.8}100%{opacity:0;transform:translateY(-14px)}}
+.cf-box{background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:18px;display:grid;gap:14px}
+.cf-row{display:flex;gap:10px;align-items:stretch;flex-wrap:wrap}
+.cf-amt{flex:1 1 160px;display:flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--bg);padding:0 14px}
+.cf-amt span{font:700 28px/1 "Space Grotesk",sans-serif;color:var(--mute)}
+.cf-amt input{all:unset;width:100%;font:700 34px/1.2 "Space Grotesk",sans-serif;padding:10px 8px;min-width:0}
+.seg{display:flex;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:4px}
+.seg button{all:unset;cursor:pointer;padding:10px 18px;border-radius:10px;font:700 16px/1 Inter,sans-serif}
+.seg button.on{background:#0b0b0b;color:#fff}
+.presets{display:flex;gap:8px;flex-wrap:wrap}
+.presets button{font:600 14px/1 Inter,sans-serif;padding:9px 12px;border-radius:999px;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer}
+.presets button:hover{transform:translateY(-1px)}
+.rate{font-size:13.5px;color:var(--mute);display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.rate input{width:80px;font:inherit;padding:4px 6px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink)}
+.rate label{display:flex;gap:6px;align-items:center}
+.cf-sum{font-size:15px}
+.cf-list{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:10px}
+.cf-it{display:grid;grid-template-columns:96px 1fr auto;gap:14px;align-items:center;background:var(--panel);border-radius:20px;box-shadow:var(--shadow);padding:12px 14px;transition:transform .2s;animation:k-up .4s ease both}
+.cf-it.focus{outline:3px solid #2bb673}
+.cf-it img{width:96px;aspect-ratio:936/592;object-fit:cover;border-radius:9px;box-shadow:0 3px 10px rgba(16,24,40,.18)}
+.cf-it .nm{font:700 17px/1.2 "Space Grotesk",sans-serif;color:inherit;text-decoration:none}
+.cf-it .nt{color:var(--mute);font-size:13px;line-height:1.35;margin-top:3px}
+.cf-it .fe{font-size:13.5px;font-weight:600;margin-top:4px}
+.cf-it .cost{font:700 24px/1 "Space Grotesk",sans-serif;text-align:end;white-space:nowrap}
+.cf-it .rk{display:inline-block;min-width:22px;text-align:center;font:700 12px/22px Inter;border-radius:999px;background:var(--bg);margin-inline-end:6px}
+.cf-it.best .rk{background:#0b0b0b;color:#fff}
+.bar{height:6px;border-radius:3px;background:var(--soft);margin-top:7px;overflow:hidden}
+.bar i{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#2bb673,#f59e0b,#e11d48)}
+.cf-it.na .cost{font-size:14px;color:var(--mute);font-weight:600}
+@media(max-width:600px){.cf-hero{grid-template-columns:1fr auto;align-items:start;gap:8px}.cf-hero .lead{grid-column:1/-1}.cup{width:76px;height:76px;grid-row:1;grid-column:2}.cf-hero>div{display:contents}.cf-hero h1{grid-row:1;grid-column:1}
+.cf-it{grid-template-columns:64px 1fr;gap:10px;padding:10px 12px}.cf-it img{width:64px}.cf-it .cost{grid-column:1/-1;text-align:start;font-size:22px;display:flex;align-items:baseline;gap:8px}.cf-it .nm{font-size:15.5px}}
+</style>
+</head>
+<body>
+
+<nav class="topnav" aria-label="Main">
+  <div class="wrap nv">
+    <div class="nl"><a href="../#cards">Cards</a><a href="../#globe-sec">Globe</a><a href="../compare/">Compare</a><a href="../vs/">1 vs 1</a><a href="../coffee/">Coffee test</a><a href="../guide/">Guide</a></div>
+  </div>
+</nav>
+
+<main class="wrap">
+  <section class="cf-hero">
+    <div>
+      <h1>Card simulation for paying coffee</h1>
+      <p class="lead">Type a price in euros or dollars and see what each card really takes from your balance, fees included.</p>
+    </div>
+    <svg class="cup" viewBox="0 0 120 120" aria-hidden="true">
+      <g class="steam"><path d="M42 30c-6-8 6-12 0-22"/><path d="M60 30c-6-8 6-12 0-22"/><path d="M78 30c-6-8 6-12 0-22"/></g>
+      <path d="M24 44h68v28a28 28 0 0 1-28 28h-12a28 28 0 0 1-28-28Z" fill="#7c4a2d"/>
+      <path d="M24 44h68v8H24z" fill="#5b331d"/>
+      <path d="M92 52h6a12 12 0 0 1 0 24h-8" fill="none" stroke="#7c4a2d" stroke-width="7"/>
+      <ellipse cx="58" cy="104" rx="42" ry="6" fill="#d8dbe0"/>
+    </svg>
+  </section>
+
+  <section class="sec" style="padding-top:18px">
+    <div class="cf-box">
+      <div class="cf-row">
+        <label class="cf-amt" aria-label="Price"><span id="sym">€</span><input id="amt" type="number" inputmode="decimal" min="0" step="0.01" value="2"></label>
+        <div class="seg" role="group" aria-label="Currency"><button type="button" data-c="EUR" class="on">EUR</button><button type="button" data-c="USD">USD</button></div>
+      </div>
+      <div class="presets">
+        <button type="button" data-p="2,EUR">☕ Coffee €2</button><button type="button" data-p="8,EUR">🥐 Breakfast €8</button><button type="button" data-p="50,EUR">🛒 Groceries €50</button><button type="button" data-p="4.5,USD">☕ Latte $4.50</button><button type="button" data-p="200,USD">🏨 Hotel $200</button>
+      </div>
+      <div class="rate"><label>1 EUR = <input id="rate" type="number" step="0.0001" min="0.1"> USD</label><span id="rsrc"></span></div>
+      <label class="rate"><input type="checkbox" id="load" checked style="width:auto"> Include fees for loading the card</label>
+    </div>
+    <p class="cf-sum" id="sum" aria-live="polite"></p>
+    <ul class="cf-list" id="list"></ul>
+    <p class="src" style="margin-top:14px">Estimates from each card's published fees on this site; your plan, country or tier can change them. Visa and Mastercard use their own exchange rate, which can differ slightly from the ECB reference rate. Network fees for sending crypto to the card aren't included. Exchange rate: Frankfurter (frankfurter.dev), ECB data.</p>
+  </section>
+
+  <p class="note">Card links on this site are my referral links: I may get a reward if you sign up. Not financial advice.</p>
+</main>
+
+<footer class="foot">
+  <div class="wrap fg">
+    <div><h3>Crypto Cards by KLAI</h3><p>Crypto cards and neobanks I use, with fees, limits and countries checked against official sources.</p><p><a href="https://x.com/KlaionX" target="_blank" rel="noopener">X @KlaionX</a></p></div>
+    <div><h3>Explore</h3><ul><li><a href="../#cards">All cards</a></li><li><a href="../#globe-sec">Country checker</a></li><li><a href="../compare/">Compare table</a></li><li><a href="../vs/">1 vs 1</a></li><li><a href="../coffee/">Coffee test</a></li><li><a href="../guide/">How to choose a card</a></li></ul></div>
+  </div>
+</footer>
+
+<script src="../cards-data.js?v=1"></script>
+<script src="../sim.js?v=1"></script>
+<script>
+(function () {
+  const S = window.KSIM, CARDS = window.KCARDS;
+  const $ = id => document.getElementById(id);
+  const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+  const q = new URLSearchParams(location.search);
+  let cur = q.get("cur") === "USD" ? "USD" : "EUR";
+  const focus = q.get("card");
+  if (q.get("amt")) $("amt").value = q.get("amt");
+  $("rate").value = S.FALLBACK.rate;
+  $("rsrc").textContent = `ECB reference rate, ${S.FALLBACK.date}`;
+  S.getRate().then(r => { if (r.live) { $("rate").value = r.rate; $("rsrc").textContent = `Live ECB reference rate, ${r.date}`; render(); } });
+
+  function setCur(c) {
+    cur = c; $("sym").textContent = c === "EUR" ? "€" : "$";
+    document.querySelectorAll(".seg button").forEach(b => b.classList.toggle("on", b.dataset.c === c));
+  }
+  function render() {
+    const amt = Math.max(0, parseFloat($("amt").value) || 0), rate = parseFloat($("rate").value) || S.FALLBACK.rate;
+    const load = $("load").checked;
+    const rows = CARDS.map(c => ({ c, r: amt > 0 ? S.cost(c, amt, cur, rate, { load }) : null }));
+    rows.sort((a, b) => (a.r ? a.r.lo + a.r.hi : 1e12) - (b.r ? b.r.lo + b.r.hi : 1e12));
+    const base = cur === "USD" ? amt : amt * rate;
+    const maxFee = Math.max(0.0001, ...rows.filter(x => x.r).map(x => x.r.hi - x.r.base));
+    $("sum").innerHTML = amt > 0
+      ? `Paying <b>${cur === "EUR" ? "€" : "$"}${amt.toFixed(2)}</b>${cur === "EUR" ? ` (= <b>${S.money(base)}</b> at the reference rate)` : ""}. Cheapest first:`
+      : "Type a price to start.";
+    let rank = 0;
+    $("list").innerHTML = rows.map(({ c, r }, i) => {
+      if (r) rank++;
+      const w = r ? Math.min(100, (r.hi - r.base) / maxFee * 100) : 0;
+      return `<li class="cf-it${r ? "" : " na"}${rank === 1 && r ? " best" : ""}${focus === c.id ? " focus" : ""}" id="c-${c.id}" style="animation-delay:${Math.min(i, 8) * .03}s">
+        <a href="../${esc(c.page)}"><img src="../${esc(c.img)}" alt="${esc(c.name)} card" loading="lazy"></a>
+        <div><a class="nm" href="../${esc(c.page)}">${r ? `<span class="rk">${rank}</span>` : ""}${esc(c.name)}</a>
+          <div class="fe">${esc(S.feeText(r))}</div>
+          <div class="nt">${esc(c.fee.note)}</div>
+          ${r ? `<div class="bar"><i style="width:${w.toFixed(1)}%"></i></div>` : ""}</div>
+        <div class="cost">${esc(S.fmt(r))}</div>
+      </li>`;
+    }).join("");
+  }
+  $("amt").addEventListener("input", render);
+  $("rate").addEventListener("input", render);
+  $("load").addEventListener("change", render);
+  document.querySelectorAll(".seg button").forEach(b => b.addEventListener("click", () => { setCur(b.dataset.c); render(); }));
+  document.querySelectorAll(".presets button").forEach(b => b.addEventListener("click", () => {
+    const [a, c] = b.dataset.p.split(","); $("amt").value = a; setCur(c); render();
+  }));
+  setCur(cur); render();
+  if (focus && $("c-" + focus)) setTimeout(() => $("c-" + focus).scrollIntoView({ behavior: "smooth", block: "center" }), 400);
+})();
+</script>
+</body>
+</html>
