@@ -44,13 +44,13 @@
     return "check";
   }
 
+  window.kStatus = status;
   const box = document.getElementById("checker");
   if (!box) return;
   const li = AR ? 1 : 0;
   const coll = new Intl.Collator(AR ? "ar" : "en");
   const opts = Object.keys(C).sort((a, b) => coll.compare(C[a][li], C[b][li]))
     .map(cc => `<option value="${cc}">${C[cc][li]}</option>`).join("");
-  window.kStatus = status;
   box.innerHTML = `
     <div class="globe" id="globe"></div>
     <input class="ck-in" id="ck-in" type="search" list="ck-dl" placeholder="${T.type}" aria-label="${T.type}" autocomplete="off">

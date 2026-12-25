@@ -17,13 +17,13 @@
     others: "بطاقات أخرى وبرامج غير مفصّلة", rank: n => "\u2066#" + n + "\u2069", m: v => "\u2067" + (v >= 1 ? `${v.toFixed(v < 10 ? 2 : 1)} مليون دولار` : `${(v * 1000).toFixed(0)} ألف دولار`) + "\u2069",
     src: 'المصدر: Paymentscan (paymentscan.xyz)، إنفاق البطاقات على البلوكشين في نوفمبر 2026، مع بعض البيانات المقدَّمة من الشركاء (منها RedotPay). الحصص من إجمالي 1.48 مليار دولار.',
     cTitle: "الأكثر استخدامًا المتاحة في دولتك", cPick: "اختر دولتك في مدقّق الدول بالأعلى", cNone: "لا توجد بطاقة من هذه القائمة متاحة مؤكدًا في هذه الدولة.",
-    cNote: "مرتّبة حسب الإنفاق العالمي، لأن الإنفاق حسب الدولة غير منشور.", world: "عالميًا"
+    cNote: "مرتّبة حسب الإنفاق العالمي، لأن الإنفاق حسب الدولة غير منشور.", more: "الترتيب الكامل لدولتك ←", world: "عالميًا"
   } : {
     lead: `Crypto cards processed <b>$1.48B</b> in November 2026, up 6.9% from October. Each card's share of all tracked spend:`,
     others: "Other cards & unitemized programs", rank: n => `#${n}`, m: v => v >= 1 ? `$${v.toFixed(v < 10 ? 2 : 1)}M` : `$${(v * 1000).toFixed(0)}K`,
     src: "Source: Paymentscan (paymentscan.xyz), on-chain card spend for November 2026, with some partner-reported feeds (including RedotPay). Shares are of the $1.48B total.",
     cTitle: "Most-used cards available in your country", cPick: "Pick your country in the country checker above", cNone: "None of the cards in this ranking is confirmed available in this country.",
-    cNote: "Ranked by worldwide spend, because spend by country isn't published.", world: "worldwide"
+    cNote: "Ranked by worldwide spend, because spend by country isn't published.", more: "Full ranking for your country →", world: "worldwide"
   };
   const sum = D.reduce((a, d) => a + d[1], 0);
   const rows = D.map((d, i) => ({ name: d[0], v: d[1], id: d[2], c: COLORS[i], rank: RANK[d[2]] || i + 1 }));
@@ -49,7 +49,7 @@
     <div class="mk-g"><div class="mk-chart"><svg viewBox="0 0 240 240" role="img" aria-label="Market share chart">${arcs}
       <text x="120" y="112" text-anchor="middle" class="mk-c1">${top.name}</text><text x="120" y="138" text-anchor="middle" class="mk-c2">${(top.v / TOTAL * 100).toFixed(0)}%</text></svg></div>
     <ol class="mk-list">${legend}</ol></div>
-    <div class="mk-country"><h3>${T.cTitle} <span id="mk-cn"></span></h3><div id="mk-cl"></div><p class="src">${T.cNote}</p></div>
+    <div class="mk-country"><h3>${T.cTitle} <span id="mk-cn"></span></h3><div id="mk-cl"></div><p class="src">${T.cNote}</p><a class="mk-more" href="top/">${T.more}</a></div>
     <p class="src">${T.src}</p>`;
 
   function country() {
