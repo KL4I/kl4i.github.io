@@ -329,3 +329,31 @@ table.cmp{box-shadow:none;border:0;border-radius:0;overflow:visible}
 .hero .cflink{margin-top:10px;font-size:14.5px}
 
 .nl a{flex:none}.nl{min-width:0}
+/* market share */
+.mk-lead{font-size:16px;margin:0 0 14px}
+.mk-g{display:grid;grid-template-columns:minmax(220px,320px) 1fr;gap:22px;align-items:center;background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:18px}
+.mk-chart svg{width:100%;height:auto;transform:rotate(-90deg)}
+.mk-chart text{transform:rotate(90deg);transform-origin:120px 120px}
+.mk-arc{animation:mk-in .9s ease both;animation-delay:var(--d)}
+@keyframes mk-in{from{stroke-dasharray:0 9999}}
+.mk-c1{font:700 15px "Space Grotesk",Cairo,sans-serif;fill:var(--ink)}
+.mk-c2{font:800 26px "Space Grotesk",sans-serif;fill:var(--ink)}
+.mk-list{list-style:none;margin:0;padding:0;display:grid;gap:7px}
+.mk-list li{display:flex;align-items:center;gap:8px;font-size:14.5px}
+.mk-list i{width:12px;height:12px;border-radius:3px;flex:none}
+.mk-rk{color:var(--mute);font-size:12.5px;min-width:28px}
+.mk-list img,.mk-ph{width:40px;aspect-ratio:936/592;object-fit:cover;border-radius:5px;flex:none;background:var(--soft)}
+.mk-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.mk-nm a{font-weight:600}
+.mk-v small{color:var(--mute)}
+.mk-country{margin-top:14px;background:var(--panel);border-radius:24px;box-shadow:var(--shadow);padding:16px 18px}
+.mk-country h3{font:700 18px/1.3 "Space Grotesk",Cairo,sans-serif;margin:0 0 10px}
+.mk-top{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.mk-top li{display:flex;flex-direction:column;gap:6px;position:relative}
+.mk-top img{width:100%;aspect-ratio:936/592;object-fit:cover;border-radius:10px;box-shadow:0 4px 12px rgba(16,24,40,.18)}
+.mk-top a{font-weight:700}
+.mk-top small{display:block;color:var(--mute);font-size:12px}
+.mk-medal{position:absolute;top:-8px;inset-inline-start:-6px;width:26px;height:26px;border-radius:50%;background:#0b0b0b;color:#fff;display:grid;place-items:center;font:800 13px Inter;z-index:1}
+.mk-top li:first-child .mk-medal{background:#f5b301;color:#0b0b0b}
+.mk-pick{color:var(--mute);margin:0}
+@media(max-width:700px){.mk-g{grid-template-columns:1fr;padding:14px}.mk-chart{max-width:240px;margin:0 auto}.mk-list li{font-size:13.5px}.mk-top{gap:8px}.mk-top a{font-size:13px}}
