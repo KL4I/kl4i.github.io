@@ -185,6 +185,8 @@
      codes:[], link:"https://www.ether.fi/@klaionx"},
     {id:"xplace", reward:"$5", rwt:"Sign-up reward: we each get $5 after you open a global account, receive money and withdraw $500+ locally", best:"Get paid from abroad", checked:"2026-12-23", name:"XPlace", desc:"Receive USD, EUR or GBP for free, withdraw to your local bank, and spend with a Visa card.", img:"cards/xplace.jpg", page:"xplace/",
      codes:[], link:"https://x.place/ref/KLAI"},
+    {id:"tria", reward:"$10", rwt:"Sign-up reward: $10 on your card", best:"Self-custody, up to 6%", checked:"2026-12-26", name:"Tria", desc:"Self-custodial Visa card: spend from your own wallet with 1.5% to 6% cashback by plan.", img:"cards/tria.jpg", page:"tria/",
+     codes:[], link:"https://join.tria.so/KLAIX"},
     {id:"okx", reward:"$2", rwt:"Sign-up reward: $2", best:"No card fees", checked:"2026-12-09", name:"OKX Card", desc:"Virtual card on your OKX Pay balance, no card or FX fees from OKX.", img:"cards/okx.jpg", page:"okx/",
      codes:[{label:"Referral code", code:"XKLAI"}], link:"https://okx.com/join/XKLAI"},
     {id:"dukascopy", reward:"€10 DUK", rwt:"Sign-up reward: €10 in DUK coin", best:"Swiss IBAN", checked:"2026-12-12", name:"Dukascopy Bank", desc:"Swiss bank account in 24 currencies with prepaid Visa and Mastercard cards.", img:"cards/dukascopy.jpg", page:"dukascopy/",
@@ -199,7 +201,7 @@
   const fmt = d => new Intl.DateTimeFormat("en-GB", {day:"numeric", month:"short", year:"numeric", timeZone:"UTC"}).format(new Date(d + "T00:00:00Z"));
 
   const GIFT = `<svg class="gi" width="30" height="30" viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="gbx" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ffd84d"/><stop offset="1" stop-color="#f59e0b"/></linearGradient><linearGradient id="gsd" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f59e0b"/><stop offset="1" stop-color="#c2410c"/></linearGradient><linearGradient id="grb" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#ff4d6d"/><stop offset="1" stop-color="#c9184a"/></linearGradient></defs><path d="M10 28 32 36v24L10 52Z" fill="url(#gbx)"/><path d="M32 36 54 28v24L32 60Z" fill="url(#gsd)"/><path d="M6 22 32 30v8L6 30Z" fill="#ffe680"/><path d="M32 30 58 22v8L32 38Z" fill="#fbbf24"/><path d="M6 22 32 14l26 8-26 8Z" fill="#fff1a8"/><path d="M18 18 44 26v10l-6 2V28L12 20Z" fill="url(#grb)"/><path d="M28 34 34 36v24l-6-2Z" fill="#e11d48"/><path d="M32 18c-6-10-16-10-15-4 1 5 9 6 15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><path d="M32 18c6-10 16-10 15-4-1 5-9 6-15 4Z" fill="#ff4d6d" stroke="#9f1239" stroke-width="1.5"/><circle cx="32" cy="18" r="3.2" fill="#c9184a"/></svg>`;
-  const STAT = {"redotpay": ["Visa · 100+ countries", "$10", "virtual card, one-time"], "plasma": ["Visa · worldwide exc. a few", "up to 3%", "cashback in XPL, by plan"], "wirex": ["Visa · 72 countries", "up to 8%", "cashback, by tier"], "okxmoney": ["Mastercard · selected markets", "0%", "FX fee"], "kast": ["Visa · worldwide exc. 5", "1.5–3%", "cashback, by tier"], "bitget": ["Visa or Mastercard · EU, LatAm, Africa, S. Asia", "2–3%", "assetback"], "jupiter": ["Visa · check in app", "2%", "cashback, up to $100/mo"], "bybit": ["Visa · most countries", "$0", "virtual card"], "bybitmc": ["Mastercard · most countries", "$0", "virtual card"], "kolo": ["Visa · worldwide exc. sanctioned", "1%", "cashback in BTC"], "peanut": ["Visa · worldwide exc. 5", "$0", "card fees"], "zypto": ["Visa · worldwide exc. 5", "$0", "virtual card"], "cashi": ["Visa · 100+ countries", "3-2-1%", "cashback, by category"], "pionex": ["Visa · most countries", "1%", "cashback + 5% on balance"], "etherfi": ["Visa · 91 countries", "3%", "on first $2,000/mo"], "xplace": ["Visa · global account (USD, EUR, GBP)", "$0", "to receive USD, EUR, GBP"], "okx": ["Mastercard or Visa · worldwide exc. 5", "0%", "OKX card & FX fee"], "dukascopy": ["Swiss bank · most countries", "IBAN", "Swiss multi-currency account"]};
+  const STAT = {"tria": ["Visa · 150+ countries", "up to 6%", "cashback, by plan"], "redotpay": ["Visa · 100+ countries", "$10", "virtual card, one-time"], "plasma": ["Visa · worldwide exc. a few", "up to 3%", "cashback in XPL, by plan"], "wirex": ["Visa · 72 countries", "up to 8%", "cashback, by tier"], "okxmoney": ["Mastercard · selected markets", "0%", "FX fee"], "kast": ["Visa · worldwide exc. 5", "1.5–3%", "cashback, by tier"], "bitget": ["Visa or Mastercard · EU, LatAm, Africa, S. Asia", "2–3%", "assetback"], "jupiter": ["Visa · check in app", "2%", "cashback, up to $100/mo"], "bybit": ["Visa · most countries", "$0", "virtual card"], "bybitmc": ["Mastercard · most countries", "$0", "virtual card"], "kolo": ["Visa · worldwide exc. sanctioned", "1%", "cashback in BTC"], "peanut": ["Visa · worldwide exc. 5", "$0", "card fees"], "zypto": ["Visa · worldwide exc. 5", "$0", "virtual card"], "cashi": ["Visa · 100+ countries", "3-2-1%", "cashback, by category"], "pionex": ["Visa · most countries", "1%", "cashback + 5% on balance"], "etherfi": ["Visa · 91 countries", "3%", "on first $2,000/mo"], "xplace": ["Visa · global account (USD, EUR, GBP)", "$0", "to receive USD, EUR, GBP"], "okx": ["Mastercard or Visa · worldwide exc. 5", "0%", "OKX card & FX fee"], "dukascopy": ["Swiss bank · most countries", "IBAN", "Swiss multi-currency account"]};
   document.getElementById("grid").innerHTML = offers.map(o => {
     const s = STAT[o.id] || [];
     return `
@@ -226,7 +228,7 @@
     okxmoney:"physical cashback", kast:"free apple google physical atm cashback", bitget:"free apple google physical atm cashback",
     jupiter:"free apple google physical atm cashback", bybit:"free apple google physical atm cashback", bybitmc:"free apple google physical atm cashback",
     kolo:"free apple google atm cashback", peanut:"free apple google self", zypto:"free apple google physical", cashi:"free google cashback",
-    pionex:"free apple google physical atm cashback", xplace:"free apple google physical cashback", etherfi:"free apple google physical atm cashback self", okx:"free apple google cashback",
+    pionex:"free apple google physical atm cashback", xplace:"free apple google physical cashback", tria:"apple google physical atm cashback self", etherfi:"free apple google physical atm cashback self", okx:"free apple google cashback",
     dukascopy:"physical atm"
   };
   const order = offers.map(o => o.id);
@@ -282,7 +284,7 @@
     `<a href="${esc(s.url)}" target="_blank" rel="noopener"><span class="me">${s.avatar ? `<img src="${esc(s.avatar)}" alt="KLAI" width="32" height="32">` : ""}${esc(s.name)}</span> <span>${esc(s.handle)}</span></a>`).join("");
 }
 </script>
-<script src="checker-data.js?v=4"></script>
+<script src="checker-data.js?v=5"></script>
 <script src="checker.js?v=4"></script>
 <script src="vendor/d3-array.min.js"></script>
 <script src="vendor/d3-geo.min.js"></script>
